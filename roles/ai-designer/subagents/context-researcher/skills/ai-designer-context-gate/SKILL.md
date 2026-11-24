@@ -55,5 +55,5 @@ Evidence:
 Theory Applied:
 Blocking Issues:
 Required Revisions:
-Next Gate: Design | Director
+Next Gate: Design | Review | Director
 ```

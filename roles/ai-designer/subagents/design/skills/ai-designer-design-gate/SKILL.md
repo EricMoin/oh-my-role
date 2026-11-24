@@ -49,7 +49,7 @@ Carry the relevant IA, visual and interaction decisions in Design State. Produce
 
 - **Reusable visual standard.** When writing `DESIGN.md`, use `templates/visual-spec`. Give palette roles and values, font stacks and fallbacks, text roles with size/weight/line height, spacing and grouping rules, and relevant shared component treatments. A second screen should be able to use those decisions as written.
 - **Prototype or implementation.** Build the requested artifact in the project's stack. In an HTML prototype, wire the actual controls to their destinations, show applicable state changes, and let the reader follow the task and its recovery path. Use `gate-contract` to validate it. Record its path/URL, revision, preview instructions and what you exercised.
-- **Other deliverables.** For a written screen or flow specification, cover the layouts, transitions and acceptance criteria requested there. Keep critique and IA-only work within their requested format.
+- **Other deliverables.** For a written screen or flow specification, cover the layouts, transitions and acceptance criteria requested there. For a critique requested as a file, write the report from Review's findings within the assigned file scope, then hand the saved report back to Review. The examined product stays read-only.
 
 ## Creative Authority
 
@@ -92,7 +92,7 @@ Your output must be:
 
 ## Pass Criteria
 
-Report `pass` and submit `ready` only when the requested deliverable exists, all known in-scope defects are fixed regardless of severity, and the required checks have evidence appropriate to the medium. Inspect mockups as renders even when they accompany a specification. For a critique, document the product findings and verify that the report itself is accurate and complete.
+Report `pass` and submit `ready` only when the requested deliverable exists, all known in-scope defects are fixed regardless of severity, and the required checks have evidence appropriate to the medium. Inspect mockups as renders even when they accompany a specification. For a saved critique, verify the report accurately preserves Review's observations and their sources.
 
 Continue fixing issues you can resolve within the authorized scope. Choose routine aesthetic details yourself. If a required input, inspection or material decision remains unavailable, submit `escalate` to the director with the missing prerequisite and what would let work resume.
 
@@ -114,7 +114,7 @@ Evidence: current artifact revision, overall judgment and observed results for e
 UX Checks: task-specific questions, including task flow, action coverage and motion feedback where relevant, with status, evidence and impact
 Visual Checks: palette; copy and information structure; typography and spacing; cards/stripes — status, location, evidence, exceptions
 Preservation Check: baseline, retained strengths, scoped changes, regressions or unverified coverage
-Theory Applied:
+Theory Applied: ai-designer-design-gate rule applied and its effect on this revision
 Blocking Issues:
 Required Revisions:
 Next Gate: Review | Director

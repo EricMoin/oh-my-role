@@ -12,6 +12,7 @@ const { discoverRoles } = await load('src/loader/role-loader.ts');
 const { resolveSkills } = await load('src/resolver/skill-resolver.ts');
 const { resolveAllRoles } = await load('src/resolver/orchestrator.ts');
 const { createLoadReferenceTool } = await load('src/asset/reference-tool.ts');
+const { createLoadRoleSkillTool } = await load('src/asset/skill-tool.ts');
 const { buildDeclaredOutcomeGraph } = await load('src/graph/tools/declare-graph.ts');
 const { createGraphToolSet } = await load('src/graph/tools/graph-tools.ts');
 const { createOutcomeGraphTools } = await load('src/graph/tools/index.ts');
@@ -118,11 +119,10 @@ test.each([
   'theory/color-composition', 'theory/visual-restraint', 'theory/visual-design',
   'theory/interaction-design', 'theory/task-flow-review', 'templates/visual-spec',
 ])(
-  'Quick and staged instructions point to %s and the visual workers can load it outside the role repository',
+  'the director can supply %s and the visual workers can load it outside the role repository',
   async name => {
     const roleDir = resolve(root, 'roles/ai-designer');
     const stagedInstructions = readFileSync(resolve(roleDir, 'skills/ai-designer-director/SKILL.md'), 'utf8');
-    expect(aiDesigner.config.prompt).toContain(name);
     expect(stagedInstructions).toContain(name);
     const loader = createLoadReferenceTool([aiDesigner]);
     const path = resolve(roleDir, 'references', `${name}.md`);
@@ -153,7 +153,7 @@ test('the declaring session owns graphs while every specialist only submits and 
   expect(aiDesigner.config.tools).toMatchObject({
     graph_declare: true, graph_control: true, graph_status: true, graph_audit: true,
     graph_submit_outcome: false,
-    Write: true, Edit: true, Bash: true,
+    Write: false, Edit: false, Bash: false,
   });
   expect(aiDesigner.config.tools.graph_worker_exec).toBeUndefined();
   for (const agent of specialists) {
@@ -172,6 +172,16 @@ test('the declaring session owns graphs while every specialist only submits and 
   }
 });
 
+const codexMappingPath = 'src/platform/adapters/codex/installation/agents.ts';
+test.skipIf(!existsSync(resolve(rolebox, codexMappingPath)))('Codex disables the director shell and preserves the Design shell', async () => {
+  const { collectCodexAgentDescriptors } = await load(codexMappingPath);
+  const descriptors = collectCodexAgentDescriptors([aiDesigner]).agents;
+  const director = descriptors.find((agent: any) => agent.roleId === 'ai-designer');
+  const design = descriptors.find((agent: any) => agent.roleId === 'ai-designer--design');
+  expect(director.features?.shell_tool).toBe(false);
+  expect(design.features?.shell_tool).toBeUndefined();
+});
+
 test('design gates retain visual acceptance and escalate missing delivered evidence', () => {
   const contract = readFileSync(resolve(root, 'roles/ai-designer/references/gate-contract.md'), 'utf8');
   expect(contract).toContain('delivered upstream result manifest');
@@ -182,13 +192,25 @@ test('design gates retain visual acceptance and escalate missing delivered evide
   expect(contract).toContain('stable ID, severity, location, evidence, fix target, and acceptance check');
 });
 
-test('Quick, sequential and staged delivery use the same whole-deliverable review', async () => {
+test.each(['design', 'review'])('%s can open its full gate skill from an unrelated workspace', async gate => {
+  const worker = specialists.find(agent => agent.id === `ai-designer--${gate}`)!;
+  const name = `ai-designer-${gate}-gate`;
+  expect(worker.config.prompt).toMatch(new RegExp(`read your full ${name}`, 'i'));
+  const loader = createLoadRoleSkillTool([aiDesigner]);
+  const result = await loader.execute({ name }, { agent: worker.id, directory: tmpdir() });
+  const path = resolve(specialistDir(worker), 'skills', name, 'SKILL.md');
+  const content = readFileSync(path, 'utf8');
+  expect(result.metadata.payload).toMatchObject({ name, path, content });
+  expect(content).toContain('## Pass Criteria');
+  expect(content).toContain('Evidence: current artifact revision');
+  expect(content).toContain(`Theory Applied: ${name} rule applied`);
+});
+
+test('the director receives an independent whole-deliverable review under the shared contract', async () => {
   const roleDir = resolve(root, 'roles/ai-designer');
   const director = readFileSync(resolve(roleDir, 'skills/ai-designer-director/SKILL.md'), 'utf8');
-  const quickAndSequential = aiDesigner.config.prompt;
-  for (const instructions of [quickAndSequential, director]) {
-    expect(instructions).toMatch(/whole-deliverable review in `gate-contract`/i);
-  }
+  expect(aiDesigner.config.prompt).toContain('ai-designer-director');
+  expect(director).toContain('gate-contract');
   const loader = createLoadReferenceTool([aiDesigner]);
   for (const agent of ['ai-designer', 'ai-designer--design', 'ai-designer--review']) {
     const result = await loader.execute({ name: 'gate-contract' }, { agent, directory: tmpdir() });
@@ -199,6 +221,22 @@ test('Quick, sequential and staged delivery use the same whole-deliverable revie
   }
   expect(director).toContain('`unresolved` is empty');
   expect(director).toMatch(/report and `notes` contain no pending fixes or missing required checks/);
+});
+
+test('routing instructions cannot return an artifact task to the director for writing or self-review', () => {
+  const roleDir = resolve(root, 'roles/ai-designer');
+  const intake = specialists.find(agent => agent.id === 'ai-designer--intake-strategist')!;
+  const routing = [
+    aiDesigner.config.prompt, intake.config.prompt,
+    readFileSync(resolve(roleDir, 'skills/ai-designer-director/SKILL.md'), 'utf8'),
+    readFileSync(resolve(specialistDir(intake), 'skills/ai-designer-intake-gate/SKILL.md'), 'utf8'),
+  ].join('\n').toLowerCase();
+  expect(aiDesigner.config.prompt).toMatch(/every creation, edit and repair to the Design specialist/i);
+  expect(aiDesigner.config.prompt).toMatch(/critique of an existing artifact directly to Review/i);
+  for (const oldRoute of [
+    'small local edit directly', 'no further gates, director handles directly',
+    'apply the same gates sequentially in the current session', 'perform the same review yourself',
+  ]) expect(routing.includes(oldRoute), oldRoute).toBe(false);
 });
 
 test('shipped gate instructions do not waive lower-severity defects or hand off an exhausted draft', () => {
@@ -241,7 +279,7 @@ test.each([
 });
 
 test('every shipped declaration compiles, names registered agents and carries the declared loop and inputs', () => {
-  expect(Object.keys(examples).sort()).toEqual(['full', 'intake', 'standard']);
+  expect(Object.keys(examples).sort()).toEqual(['critique', 'full', 'intake', 'standard']);
   for (const declaration of Object.values(examples) as any[]) {
     const graph = buildDeclaredOutcomeGraph({ declaration });
     expect(graph.plan.graphId).toBe(declaration.name);
@@ -250,6 +288,12 @@ test('every shipped declaration compiles, names registered agents and carries th
       expect(node.completion).toEqual({ mode: 'explicit' });
       expect(node.prompt).not.toMatch(/attempt identity|credential|graph_submit_outcome/);
       expect(node.prompt).toContain('gate-specific acceptance criteria');
+      if (node.id === 'design' || node.id === 'review') {
+        const worker = specialists.find(agent => agent.id === node.agent)!;
+        const skillName = `ai-designer-${node.id}-gate`;
+        expect(worker.config.skills).toContain(skillName);
+        expect(node.prompt).toContain(`Read and apply ${skillName}`);
+      }
     }
     for (const edge of declaration.edges) expect(Object.keys(edge).sort()).toEqual(['from', 'outcome', 'to']);
   }
@@ -287,6 +331,13 @@ test('every shipped declaration compiles, names registered agents and carries th
   }
 });
 
+test('the director can load its graph templates from an unrelated workspace', async () => {
+  const loader = createLoadReferenceTool([aiDesigner]);
+  const result = await loader.execute({ name: 'graph-examples' }, { agent: 'ai-designer', directory: tmpdir() });
+  expect(result.metadata.payload.path).toBe(resolve(root, 'roles/ai-designer/references/graph-examples.json'));
+  expect(JSON.parse(result.metadata.payload.content)).toEqual(examples);
+});
+
 test('the strict v3 front-end refuses legacy grammar and an unsatisfiable entry input', () => {
   const mutations: [string, (declaration: any) => void][] = [
     ['version 2', declaration => { declaration.version = 2; }],
@@ -312,6 +363,25 @@ test('an entry node that consumes only the loop back-edge is refused at start, n
   const rigged = await rig(declaration, { expectStart: 'refused' });
   expect(rigged.declared.start.refusals.map((refusal: any) => refusal.code)).toContain('dispatch-input-unbound');
   expect(rigged.deliveries).toHaveLength(0);
+});
+
+test('a critique with confirmed product defects finishes in read-only Review', async () => {
+  const rigged = await rig(examples.critique);
+  expect(rigged.deliveries).toHaveLength(1);
+  expect(rigged.deliveries[0]).toMatchObject({
+    nodeId: 'review', agent: 'ai-designer--review', inputs: [],
+    prompt: expect.stringContaining('ai-designer-review-gate'),
+  });
+  expect(examples.critique.nodes[0].outcomes.map((outcome: any) => outcome.id)).toEqual(['pass', 'escalate']);
+  const critique = {
+    ...report('Review', 'pass'), report: 'The error banner covers the only Save button at the narrow width.',
+  };
+  expect((await rigged.submit(0, 'pass', critique)).decision).toBe('accepted');
+  await rigged.drain();
+  const status = await rigged.status();
+  expect(status.phase).toBe('complete');
+  expect(status.attempts[0].result.payload).toEqual({ kind: 'value', value: critique });
+  expect(rigged.deliveries).toHaveLength(1);
 });
 
 test('the standard declaration dispatches design then review and completes only on an accepted pass', async () => {
@@ -349,6 +419,9 @@ test('the standard declaration dispatches design then review and completes only 
   expect((await rigged.submit(3, 'pass', pass)).decision).toBe('accepted');
   await rigged.drain();
   expect(rigged.deliveries).toHaveLength(4);
+  expect(rigged.deliveries.map(request => request.agent)).toEqual([
+    'ai-designer--design', 'ai-designer--review', 'ai-designer--design', 'ai-designer--review',
+  ]);
   const status = await rigged.status();
   expect(status.phase).toBe('complete');
   expect(status.stop).toBeUndefined();
@@ -402,7 +475,7 @@ test('an exhausted review stays stopped while its latest findings can continue u
   const continuation = structuredClone(examples.standard);
   continuation.name = 'design-standard-r3';
   for (const node of continuation.nodes) {
-    node.prompt = 'Keep the complete toolbar readable at 320px. Try a two-row layout and recheck the whole toolbar.\n'
+    node.prompt += '\nKeep the complete toolbar readable at 320px. Try a two-row layout and recheck the whole toolbar.\n'
       + JSON.stringify(lastReview);
   }
   expect((await rigged.drain(continuation)).start.kind).toBe('started');

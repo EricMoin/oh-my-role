@@ -26,6 +26,6 @@ Design State
 - Open Questions:
 ```
 
-Quick work needs only relevant fields. This is an internal handoff. When writing `DESIGN.md`, use the reusable Visual System decisions and the `templates/visual-spec` reference. Intake sets intent, deliverable, scope and tier. Context enriches evidence and assets. Design carries these forward and adds design decisions and actual artifacts. Review adds evidence-backed validation and findings. Each result includes both its patch and the full updated state, per `gate-contract`; the director does not need to intervene between every edge to merge state.
+Quick work can skip Intake. Give the responsible specialist the brief, review target or write scope, and the relevant evidence. Review handles critiques. Design owns requested edits, and Review independently checks the resulting revision. When Intake or Context runs, carry its framing, evidence and assets forward. Each gate returns its patch and the full updated state under `gate-contract`. When writing `DESIGN.md`, use the reusable Visual System decisions and `templates/visual-spec`.
 
 Do not overwrite measured facts with assumptions or treat a supplied artifact path as proof of its existence. Unknown fields stay explicit. Mark irrelevant states not applicable with a short reason; do not fabricate loading/error screens for static content.

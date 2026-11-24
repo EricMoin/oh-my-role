@@ -105,7 +105,7 @@ Finish the inspection even after finding a serious defect. On a revision, also r
 
 Return `pass` only when the whole deliverable meets the brief, zero confirmed in-scope defects remain at any severity, and all required checks have evidence from this revision. Inspect visual mockups and builds as rendered. For a prototype or implementation, exercise the in-scope paths and transitions. Judge a written specification by its completeness and usability. In a critique, findings about the examined product belong in the report. Verify the report's own accuracy and coverage.
 
-Report `fail` and submit `revise` for any confirmed in-scope defect Design can repair. If a required inspection cannot be performed or a material conflict in intent or scope prevents a correction, submit `escalate` to the director with the missing prerequisite and the evidence gathered.
+Report `fail` and submit `revise` for any confirmed defect within Design's authorized edit scope. For a standalone critique, inspect the supplied artifact and return your completed findings in the report body. If the user asks for a file, send those findings to Design for writing and independently check the saved report. If a required inspection cannot be performed or a material conflict prevents a correction, submit `escalate` to the director with the missing prerequisite and the evidence gathered.
 
 ## Output
 
@@ -122,7 +122,7 @@ Evidence: current artifact revision, overall judgment and observed results for e
 UX Checks: task-specific questions, including task flow, action coverage and motion feedback where relevant, with status, evidence and impact
 Visual Checks: palette; copy and information structure; typography and spacing; cards/stripes — status, location, evidence, exceptions
 Preservation Check: baseline, retained strengths, scoped changes, regressions or unverified coverage
-Theory Applied:
+Theory Applied: ai-designer-review-gate rule applied and the observation on this revision
 Blocking Issues: (every open finding with its severity, or "None")
 Required Revisions: (point to Design gate with specific fix direction)
 Next Gate: Done | Design | Director

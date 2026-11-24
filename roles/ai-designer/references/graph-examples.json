@@ -28,6 +28,35 @@
     ],
     "edges": []
   },
+  "critique": {
+    "version": 3,
+    "name": "design-critique",
+    "budget": {
+      "max_executions": 1
+    },
+    "nodes": [
+      {
+        "id": "review",
+        "agent": "ai-designer--review",
+        "prompt": "Read and apply ai-designer-review-gate. Inspect the supplied artifact read-only. Return the requested critique with its evidence and product findings. A pass accepts the completed report. Escalate if required evidence is unavailable. Brief: <request, current Design State, authorized scope, gate-specific acceptance criteria, artifact paths and resolved reference paths>.",
+        "completion": {
+          "mode": "explicit"
+        },
+        "budget": {
+          "timeout_ms": 600000
+        },
+        "outcomes": [
+          {
+            "id": "pass"
+          },
+          {
+            "id": "escalate"
+          }
+        ]
+      }
+    ],
+    "edges": []
+  },
   "standard": {
     "version": 3,
     "name": "design-standard",
@@ -38,7 +67,7 @@
       {
         "id": "design",
         "agent": "ai-designer--design",
-        "prompt": "Placeholder: the director replaces this prompt with the current Design State, authorized scope, gate-specific acceptance criteria, artifact paths, and resolved gate-contract and principle-card reference paths.",
+        "prompt": "Read and apply ai-designer-design-gate. Produce or revise the requested artifact, verify the current revision and send it to Review. Brief: <request, current Design State, authorized scope, gate-specific acceptance criteria, artifact paths and resolved reference paths>.",
         "completion": {
           "mode": "explicit"
         },
@@ -64,7 +93,7 @@
       {
         "id": "review",
         "agent": "ai-designer--review",
-        "prompt": "Placeholder: the director replaces this prompt with the current Design State, authorized scope, gate-specific acceptance criteria, artifact paths, and resolved gate-contract and principle-card reference paths.",
+        "prompt": "Read and apply ai-designer-review-gate. Independently inspect the whole delivered revision and report evidence for all applicable checks. Brief: <request, current Design State, authorized scope, gate-specific acceptance criteria, artifact paths and resolved reference paths>.",
         "completion": {
           "mode": "explicit"
         },
@@ -144,7 +173,7 @@
       {
         "id": "design",
         "agent": "ai-designer--design",
-        "prompt": "Placeholder: the director replaces this prompt with the current Design State, authorized scope, gate-specific acceptance criteria, artifact paths, and resolved gate-contract and principle-card reference paths.",
+        "prompt": "Read and apply ai-designer-design-gate. Produce or revise the requested artifact, verify the current revision and send it to Review. Brief: <request, current Design State, authorized scope, gate-specific acceptance criteria, artifact paths and resolved reference paths>.",
         "completion": {
           "mode": "explicit"
         },
@@ -174,7 +203,7 @@
       {
         "id": "review",
         "agent": "ai-designer--review",
-        "prompt": "Placeholder: the director replaces this prompt with the current Design State, authorized scope, gate-specific acceptance criteria, artifact paths, and resolved gate-contract and principle-card reference paths.",
+        "prompt": "Read and apply ai-designer-review-gate. Independently inspect the whole delivered revision and report evidence for all applicable checks. Brief: <request, current Design State, authorized scope, gate-specific acceptance criteria, artifact paths and resolved reference paths>.",
         "completion": {
           "mode": "explicit"
         },

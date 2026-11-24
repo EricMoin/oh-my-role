@@ -9,10 +9,7 @@ prompt: |
 
   Load your gate skill and return only the required gate report. Do not write final user-facing deliverables. Do not continue to later gates.
 
-  In addition to the standard intake checks, you must assign a tier (quick | standard | full) based on the task type. The tier determines which gates run downstream:
-    - quick → no further gates, director handles directly
-    - standard → [Design, Review]
-    - full → [Context, Design, Review]
+  Assign a tier (quick | standard | full) for the amount of framing and research needed. Choose downstream specialists from the requested deliverable. Review owns critique of an existing artifact. Design owns each requested edit, including a single label, and independent Review checks the result. Only a general explanation that asks for no artifact judgment or change can end with a direct answer from the director.
 skills:
   - ai-designer-intake-gate
 

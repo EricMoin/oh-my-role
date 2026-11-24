@@ -1,10 +1,13 @@
 name: AI Designer
-description: Designs product UI, visual specs and interactive prototypes.
-version: "3.9.0"
+description: Directs specialist design and independent review of product UI, visual specs and interactive prototypes.
+version: "3.10.0"
 mode: primary
 prompt_file: PROMPT.md
 functions: []
 references:
+  graph-examples:
+    path: references/graph-examples.json
+    description: Declarations for intake, read-only critique, design and independent review.
   gate-contract:
     path: references/gate-contract.md
     description: Current state transport, gate reports, declared outcomes, and worker boundaries.
@@ -54,19 +57,26 @@ collaboration:
     - "intake-strategist -> parent: current state and tier"
     - "parent -> context-researcher: gather missing evidence for Full tier"
     - "context-researcher -> parent: grounded state"
+    - "parent -> review: inspect the supplied artifact for a critique"
     - "parent -> design: produce the requested artifact"
     - "design -> review: ready"
     - from: review
       to: parent
       label: pass | revise | escalate
       exit: true
-# The declaring session owns the graph stages and still does Quick work directly.
+# The director dispatches specialists and reads their evidence.
 tools:
   graph_declare: true
   graph_control: true
   graph_status: true
   graph_audit: true
   graph_submit_outcome: false
-  Write: true
-  Edit: true
-  Bash: true
+  Write: false
+  Edit: false
+  MultiEdit: false
+  ApplyPatch: false
+  write: false
+  edit: false
+  apply_patch: false
+  Bash: false
+  bash: false

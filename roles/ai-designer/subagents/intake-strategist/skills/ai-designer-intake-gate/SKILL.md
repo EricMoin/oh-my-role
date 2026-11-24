@@ -11,7 +11,7 @@ Follow `gate-contract`: load the provided principle cards, consume current upstr
 
 ## Mission
 
-Frame the design problem before solution work begins. Your output is a gate report for the parent Design Director, not a final answer to the user. In addition to problem framing, assign a complexity tier that determines which downstream gates (Context, Design, Review) the task will pass through.
+Frame the design problem and return the brief to the director. Identify the tier and name the specialists responsible for the requested deliverable.
 
 ## Inputs
 
@@ -42,36 +42,13 @@ Load `references/theory/core-principles.md` only if the task has unusual ethical
 
 ## Tier Classification
 
-Classify the task into exactly one tier. The tier determines which gates run downstream and what the `Next Gate` value is.
+Quick is bounded work with enough context to go straight to its specialists. Standard work benefits from a framed brief, such as a component, screen or flow. Full work needs Context to ground the brief, for example when a cross-surface change depends on unfamiliar product conventions. If Intake finds a task can be Quick, return the next specialist for the requested deliverable. Decide routine tier choices from the evidence.
 
-### Quick
-
-**Triggers**: task types that are critique, review, explanation, single-element change, color/font swap, minor copy edit.
-
-- `Gates: []` — the Design Director handles this directly; no gate dispatch needed.
-- `Next Gate: Done`
-
-### Standard
-
-**Triggers**: task types that are single-screen, component, single flow, visual refresh, landing page, form design.
-
-- `Gates: [Design, Review]`
-- `Next Gate: Design`
-
-### Full
-
-**Triggers**: task types that are multi-surface product, full product design, app redesign, dashboard suite, design system creation.
-
-- `Gates: [Context, Design, Review]`
-- `Next Gate: Context`
-
-### Tie-breaking
-
-If a task could plausibly match multiple tiers (e.g., a landing page with multi-surface requirements), prefer the higher tier. Decide the tier yourself from uncertainty and scope; tier selection is never a user-input blocker. A bounded critique can be Quick, but a broad audit or uncertain product context may need Full.
+For a critique of an existing artifact, route to Review. If the user requests a saved report, Review supplies the findings, Design writes the report within that file's scope, and Review checks the saved revision. For creation or edits, route to Design and then independent Review, even for a single color, font or label. Include Context first when the task requires it. A general concept question, such as what optical alignment means, can return to the director for a direct answer. A question about the alignment on a particular screen goes to Review.
 
 ## Pass Criteria
 
-Return `pass` only when the Design State contains enough intent for context research (or design work, for Standard tier) to start without guessing the product goal, **and** the `Tier` field is set.
+Return `pass` when the tier, brief, authorized scope and next owner are clear enough for that owner to begin.
 
 Return `needs-user-input` only when two or more plausible product intents would create materially different designs and no local evidence can resolve the choice.
 
@@ -85,12 +62,12 @@ Use the shared gate report and outcome contract, with these gate-specific fields
 Gate: Intake
 Status: pass | fail | needs-user-input
 Tier: quick | standard | full
-Gates: [Context, Design, Review] | [Design, Review] | []
+Gates: <ordered specialists for this deliverable; empty only for a general explanation>
 Design State: <full updated state>
 Design State Patch:
 Evidence:
 Theory Applied:
 Blocking Issues:
 Required Revisions:
-Next Gate: Context | Design | Done | Director
+Next Gate: Context | Design | Review | Director
 ```
