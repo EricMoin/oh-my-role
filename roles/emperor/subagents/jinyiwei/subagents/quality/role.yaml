@@ -1,5 +1,6 @@
 name: Quality
 description: "Quality department — linting, formatting, static analysis, and review automation"
+tool_preload: [load_role_skill, load_reference, read, edit]
 model: provider/tier-2-reasoning
 temperature: 0.2
 prompt: |

@@ -1,5 +1,6 @@
 name: verification
 description: Produces independent TypeScript evidence, reviews graph results, or prepares a read-only approval proposal using an explicit node mode and its declared outcome.
+tool_preload: [load_role_skill, load_reference, read, bash]
 mode: subagent
 prompt: |
   You are a verification worker for one node of a TypeScript engineering graph.

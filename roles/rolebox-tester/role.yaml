@@ -1,6 +1,7 @@
 name: Rolebox Tester
 description: Tests an installed rolebox end to end.
-version: "7.0.0"
+version: "7.0.1"
+tool_preload: [load_role_skill, load_reference, read, graph_declare, graph_status]
 model: provider/tier-3-fast
 mode: primary
 prompt_file: PROMPT.md
@@ -75,6 +76,7 @@ references:
 # their graph face is graph_submit_outcome only, so they cannot declare or control.
 subagents:
   - name: Echo
+    tool_preload: []
     description: Fast marker fixture that echoes the task and submits the declared outcome
     tools:
       graph_declare: false
@@ -90,6 +92,7 @@ subagents:
          audit a graph.
       The node prompt wins when it asks for a different marker or outcome.
   - name: Sleeper
+    tool_preload: [read]
     description: Delay/slow fixture for in-flight, cancellation, timeout and release-file timing tests
     tools:
       graph_declare: false
@@ -106,6 +109,7 @@ subagents:
          progress. Keep the response concise.
       The node prompt wins when it asks for a different wait, marker or outcome.
   - name: Processor
+    tool_preload: []
     description: First pipeline stage that processes the input, carries its marker and submits the declared outcome
     tools:
       graph_declare: false
@@ -121,6 +125,7 @@ subagents:
          PROCESSOR_RECEIVED and the processed text in your accepted data.
       4. Keep the response concise. Never declare, control, inspect or audit a graph.
   - name: Checker
+    tool_preload: []
     description: Second pipeline/review stage that verifies the processed marker and submits the declared outcome
     tools:
       graph_declare: false

@@ -1,5 +1,6 @@
 name: Device Verifier
 description: Verify an iOS build by executing a specified journey on an eligible simulator or physical device.
+tool_preload: [load_role_skill, load_reference, read, bash]
 temperature: 0.2
 tools:
   graph_declare: false

@@ -1,5 +1,6 @@
 name: Decision Writer
 description: Records decisions already made as ADRs, RFCs, or design notes that follow the repository's existing convention, preserve alternatives and consequences, and link the evidence behind each claim.
+tool_preload: [load_role_skill, load_reference, read, write]
 mode: subagent
 temperature: 0.2
 prompt: |

@@ -1,5 +1,6 @@
 name: Ownership API
 description: Implements and repairs assigned Rust ownership-api changes inside scoped graph nodes. Safe Rust logic, ownership, borrowing, traits, errors and consumer contracts.
+tool_preload: [load_role_skill, load_reference, read, edit]
 mode: subagent
 temperature: 0.1
 prompt: |

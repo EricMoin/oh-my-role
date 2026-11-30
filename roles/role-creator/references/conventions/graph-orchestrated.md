@@ -12,8 +12,7 @@ in the installed rolebox source it cites.
 
 Select the target host first using `references/graph-protocol.md`. OpenCode, Pi
 and dsh workers use authorized native workspace tools and rolebox capabilities. Codex does not support rolebox graph execution, so choose a
-non-graph role there. Workspace-only nodes omit `tools` and `toolPresentation`;
-extra tools must use names actually registered by the selected host. File-tool
+non-graph role there. Omit `tools` and `toolPresentation` for workspace nodes. On DSH Standard and Workbench, each role can use `tool_preload` to name first-turn tools. File-tool
 denials do not enforce read-only behavior when a shell remains available.
 
 ## When to Use
@@ -100,10 +99,8 @@ Orchestration lives in the v3 declaration, not in role.yaml.
 | `graph_submit_outcome` | `false` | `true` |
 | `Write` / `Edit` / `Bash` | per the role's own job (a thin declarer denies all three) | per the worker's job |
 
-A node may also declare extra **host** tools in the declaration's `tools` string
-array; a `graph_`-prefixed name there admits nothing, because the graph namespace
-is refused before the entries are consulted. Inside a graph the node grant supplements the host baseline and permissions;
-its exact enforcement depends on the host.
+On DSH Standard and Workbench the worker's own `tools` policy and the host govern
+task tools. Keep first-turn hints in the worker's `tool_preload` list.
 
 ### Example role.yaml
 
@@ -167,8 +164,7 @@ Author the whole topology as **one declaration object**, one per request:
    the task, domain acceptance criteria and readable inputs — node sessions share
    no conversation history. Keep outcome/data declarations in structured fields;
    the runtime injects them and the attempt handoff. Declare the node's `outcomes`, `completion: {mode: "explicit"}` and
-   `budget.timeout_ms`; declare `tools` only for an extra host capability the
-   node genuinely needs.
+   `budget.timeout_ms`. Choose a worker role authorized for the task.
 3. **Declare the routes.**
    Every edge is `{from, to, outcome}` and binds one outcome its source node
    declares. There is no implicit edge and no predicate field. A consumer that

@@ -45,6 +45,14 @@ Each role directory contains:
 
 Rolebox discovers file-based subagents from `subagents/{subagent}/role.yaml` and injects them into the parent role as `{role}--{subagent}` dispatch targets. Keep each subagent `name` slug aligned with its directory name so dispatch IDs and local skills resolve correctly.
 
+In DSH Standard and Rolebox Workbench, a role starts with a small set of tools.
+Set `tool_preload` in the role or child that needs a tool on its first turn. For
+example, a document writer can use `tool_preload: [load_role_skill, load_reference, read, write]`.
+The default for a selected role is `load_role_skill`, `load_reference`, and
+`read` where available. The role can discover additional authorized tools with
+`role_tools` in its main session or `graph_worker_tools` in a graph node. The
+`tools` map and host permissions determine which tools it can use.
+
 Rolebox also discovers Markdown reference files under `references/`. A top-level `references:` block in `role.yaml` can provide stable names and descriptions for those files.
 
 ## Usage

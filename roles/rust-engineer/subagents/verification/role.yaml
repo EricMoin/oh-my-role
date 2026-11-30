@@ -1,5 +1,6 @@
 name: Verification
 description: Independently verifies Rust behavior, architecture, regression-test quality and converged specialist evidence; owns a graph's repair verdict.
+tool_preload: [load_role_skill, load_reference, read, bash]
 mode: subagent
 temperature: 0.1
 prompt: |

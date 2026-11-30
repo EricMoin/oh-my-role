@@ -1,6 +1,7 @@
 name: Role Creator
 description: Creates and verifies new rolebox roles.
-version: "1.0.0"
+version: "1.0.1"
+tool_preload: [load_role_skill, load_reference, read, graph_declare]
 mode: primary
 prompt_file: PROMPT.md
 

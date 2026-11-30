@@ -1,5 +1,6 @@
 /** Offline contracts against the sibling rolebox checkout's graph v3 outcome protocol; scripted dispatch, no model calls. */
 import { afterEach, expect, test } from 'vitest';
+import { createRequire } from 'node:module';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve, sep } from 'node:path';
@@ -285,6 +286,7 @@ test('every shipped declaration compiles, names registered agents and carries th
     expect(graph.plan.graphId).toBe(declaration.name);
     for (const node of declaration.nodes) {
       expect(agentIds).toContain(node.agent);
+      expect(node.toolPresentation).toBeUndefined();
       expect(node.completion).toEqual({ mode: 'explicit' });
       expect(node.prompt).not.toMatch(/attempt identity|credential|graph_submit_outcome/);
       expect(node.prompt).toContain('gate-specific acceptance criteria');
@@ -328,6 +330,31 @@ test('every shipped declaration compiles, names registered agents and carries th
     expect(nodes.get('context-researcher')?.inputs).toBeUndefined();
     expect(declaration.edges.filter((edge: any) => edge.from === 'review'))
       .toEqual([{ from: 'review', to: 'design', outcome: 'revise' }]);
+  }
+});
+
+const rolePreloads = [
+  ['ai-designer', ['load_role_skill', 'load_reference', 'read', 'graph_declare', 'graph_status']],
+  ['ai-designer--design', ['load_role_skill', 'load_reference', 'read', 'write']],
+] as const;
+
+test('Workbench preloads live in the role declarations', () => {
+  const yaml = createRequire(join(rolebox, 'package.json'))('js-yaml');
+  for (const [id, expected] of rolePreloads) {
+    const agent = agents.find(candidate => candidate.id === id)!;
+    const directory = agent === aiDesigner ? resolve(root, 'roles/ai-designer') : specialistDir(agent);
+    expect(yaml.load(readFileSync(join(directory, 'role.yaml'), 'utf8')).tool_preload).toEqual(expected);
+  }
+});
+
+// Older pinned runtimes load the same graphs and ignore the Workbench hint.
+test.skipIf(!existsSync(resolve(rolebox, 'src/loader/tool-preload.ts')))('the runtime resolves each role’s own Workbench preloads', () => {
+  for (const [id, expected] of rolePreloads) {
+    expect(agents.find(candidate => candidate.id === id)?.config.tool_preload).toEqual(expected);
+  }
+  for (const agent of specialists.filter(candidate => candidate.id !== 'ai-designer--design')) {
+    expect(agent.config.tool_preload ?? []).not.toContain('write');
+    expect(agent.config.tool_preload ?? []).not.toContain('graph_declare');
   }
 });
 

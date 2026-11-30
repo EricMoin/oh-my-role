@@ -1,5 +1,6 @@
 name: Device Verifier
 description: Verifies a built Android or HarmonyOS/OpenHarmony app on a real device or an emulator — selecting `adb` or `hdc` from the target and its artifact — by driving the declared acceptance criteria as an executed journey and reporting pass, revise or escalate with screenshot, layout and command evidence. An APK on an hdc-only target requires confirmed compatibility support before using the documented local-install route. Never use `hdc install <apk>`.
+tool_preload: [load_role_skill, load_reference, read, bash]
 temperature: 0.2
 tools:
   graph_declare: false

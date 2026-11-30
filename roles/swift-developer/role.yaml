@@ -1,5 +1,6 @@
 name: Swift Developer
-version: "1.0.0"
+version: "1.0.1"
+tool_preload: [load_role_skill, load_reference, read, edit, graph_declare]
 description: Builds native iPhone and iPad apps in SwiftUI and UIKit.
 mode: primary
 prompt_file: PROMPT.md

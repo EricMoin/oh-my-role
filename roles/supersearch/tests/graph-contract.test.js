@@ -346,7 +346,7 @@ test("rolebox loads the lead, its four read-only workers and every declared skil
   const role = (await discoverRoles(directory)).get("supersearch");
   expect(role).toBeDefined();
   expect(role.mode).toBe("primary");
-  expect(role.version).toBe("2.0.0");
+  expect(role.version).toBe("2.0.1");
   expect(role.prompt_file).toBe("PROMPT.md");
 
   // The retired v2 orchestration block and the retired dispatch subsystem are

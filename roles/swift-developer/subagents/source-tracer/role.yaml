@@ -1,5 +1,6 @@
 name: Source Tracer
 description: Trace version-specific Swift and iOS behavior to the selected SDK, resolved package and current authoritative documentation.
+tool_preload: [load_role_skill, load_reference, read, grep]
 temperature: 0.2
 tools:
   graph_declare: false

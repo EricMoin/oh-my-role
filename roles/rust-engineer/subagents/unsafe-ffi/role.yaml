@@ -1,5 +1,6 @@
 name: Unsafe FFI
 description: Implements and repairs assigned Rust unsafe-ffi changes inside scoped graph nodes. Unsafe validity, provenance, initialization, layout, ABI and foreign ownership.
+tool_preload: [load_role_skill, load_reference, read, edit]
 mode: subagent
 temperature: 0.1
 prompt: |

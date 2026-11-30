@@ -1,5 +1,6 @@
 name: API Writer
 description: Writes and reviews API reference documentation from the live service, contract, schemas, routes, types, and tests — endpoints, authentication, errors, pagination, versioning, and runnable examples.
+tool_preload: [load_role_skill, load_reference, read, write]
 mode: subagent
 temperature: 0.2
 prompt: |

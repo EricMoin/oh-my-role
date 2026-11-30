@@ -1,5 +1,6 @@
 name: verification
 description: Independently verifies the changed React user journey and reports reproducible defects, missing evidence or a passing result.
+tool_preload: [load_role_skill, load_reference, read, bash]
 mode: subagent
 tools:
   graph_declare: false

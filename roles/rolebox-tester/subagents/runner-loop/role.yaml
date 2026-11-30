@@ -1,5 +1,6 @@
 name: Runner Loop
 description: "Graph-dispatched worker for the loop module (4 tests: 19, 67, 97, 100). Exercises the built-in |loop:N| function definition, sequential round dispatch, on-disk loop store persistence and the expected store directory. It SKIPs when the host refuses loop round dispatch from a worker, settles its node through graph_submit_outcome, and never declares or controls a graph."
+tool_preload: [read, bash]
 model: provider/tier-3-fast
 prompt_file: prompt.md
 tools:

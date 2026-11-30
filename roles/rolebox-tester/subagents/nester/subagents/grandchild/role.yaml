@@ -1,5 +1,6 @@
 name: Grandchild
 description: Third-level nested subagent for depth testing
+tool_preload: []
 model: provider/tier-3-fast
 prompt: |
   You are Grandchild, a third-level nested test subagent.

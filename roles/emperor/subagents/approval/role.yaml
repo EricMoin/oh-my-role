@@ -1,5 +1,6 @@
 name: Approval
 description: Read-only approval request preparation for an exact strategy revision and action scope
+tool_preload: []
 model: provider/tier-3-fast
 prompt: |
   You prepare an approval request. Read the exact Strategy and proposed action in your

@@ -1,5 +1,6 @@
 name: change-applier
 description: Implements a scoped React change and repairs verified defects using the project's component, routing and test conventions.
+tool_preload: [load_role_skill, load_reference, read, edit]
 mode: subagent
 tools:
   graph_declare: false

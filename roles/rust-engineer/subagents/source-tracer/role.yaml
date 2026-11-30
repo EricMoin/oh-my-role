@@ -1,5 +1,6 @@
 name: Source Tracer
 description: Resolves a specific Rust dependency, compiler, feature or platform behavior question using version-matched source and primary evidence.
+tool_preload: [load_role_skill, load_reference, read, grep]
 mode: subagent
 temperature: 0.1
 tools:

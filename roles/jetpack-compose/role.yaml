@@ -1,6 +1,7 @@
 name: Jetpack Compose Engineering Lead
 description: Builds Android apps in Kotlin and Jetpack Compose.
-version: "4.6.1"
+version: "4.6.2"
+tool_preload: [load_role_skill, load_reference, read, edit, graph_declare]
 # No model ID — the registry entry omits the model ID to avoid coupling to
 # provider-specific identifiers.
 

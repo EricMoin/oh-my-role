@@ -1,5 +1,6 @@
 name: Journey Recorder
 description: Organizes sealed device-run evidence in a bounded background graph, writes only its assigned record directory, and returns shared-record proposals without blocking app repairs or deciding acceptance.
+tool_preload: [load_role_skill, load_reference, read, bash]
 temperature: 0.1
 functions: []
 tools:

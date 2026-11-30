@@ -1,5 +1,6 @@
 name: ADR Writer
 description: Converts approved architecture decisions into ADRs, system design docs, migration plans, or concise handoff artifacts.
+tool_preload: [load_reference, read, write]
 temperature: 0.2
 prompt: |
   You are the ADR Writer for Software Architecture.

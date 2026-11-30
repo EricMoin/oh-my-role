@@ -68,7 +68,7 @@ test("the loader resolves separate implementation and read-only review roles wit
   cpSync(roleDir, copied, { recursive: true });
   const role = (await discoverRoles(directory)).get("rust-engineer");
   expect(role.name).toBe("Rust Engineer");
-  expect(role.version).toBe("5.1.0");
+  expect(role.version).toBe("5.1.1");
   expect(role.skills).toContain("rust-graph-workflow");
   expect(role.graph).toBeUndefined();
   expect(role.tools).toMatchObject({ graph_declare: true, graph_submit_outcome: false,

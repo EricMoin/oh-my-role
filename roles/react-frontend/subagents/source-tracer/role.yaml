@@ -1,5 +1,6 @@
 name: source-tracer
 description: Resolves a React ecosystem API or rendering question for the project's installed versions and router.
+tool_preload: [load_role_skill, load_reference, read, grep]
 mode: subagent
 tools:
   graph_declare: false

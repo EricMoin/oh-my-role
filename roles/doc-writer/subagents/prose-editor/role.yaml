@@ -1,5 +1,6 @@
 name: Prose Editor
 description: Reviews and rewrites existing documentation without adding facts — fact ledger, structural and sentence-level passes, cut list, blocking issues versus suggestions, and natural Chinese or plain English.
+tool_preload: [load_role_skill, load_reference, read, write]
 mode: subagent
 temperature: 0.3
 prompt: |

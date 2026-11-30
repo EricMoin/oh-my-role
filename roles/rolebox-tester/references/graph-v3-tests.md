@@ -2290,8 +2290,10 @@ graph_status({ "graph_id": "graph-v3-toolface-220", "format": "json", "include_o
 ```
 
 **Expected:** the worker's roster and accepted `data.tools` agree: `graph_submit_outcome`
-is present; the inherited native command/file tools the parent authorized are present
-(`bash`, `read`, `write`, `edit` where the host registers them); `graph_declare`,
+is present. On DSH Standard and Workbench, record the worker’s preloaded tools
+and `graph_worker_tools`. Search its directory for the other command/file tools
+authorized to this worker. With native presentation, record those schemas directly.
+In both cases `graph_declare`,
 `graph_control`, `graph_status` and `graph_audit` are **absent**; `team_create` and the
 other `team_*` tools are absent; every `dispatch_*` tool is absent; `task_retry` is
 absent (withheld by design); `session_fork` is absent. The worker cannot declare,
@@ -2316,7 +2318,8 @@ recording.
 The workers report their presentation; the primary records the row.
 
 **Host gate:** graph declarer face; `toolPresentation` is part of the compiled plan and
-presentation support depends on the host — DSH supports native, discover and code;
+presentation support depends on the preset. DSH Standard and Workbench apply
+role-owned discovery. Other DSH presets can support native, discover and code;
 Pi and opencode 2 support native and discover and reject code; opencode 1.x rejects any
 explicit presentation; Codex SKIPs.
 
@@ -2379,8 +2382,9 @@ explicit presentation; Codex SKIPs.
 }
 ```
 
-**Calls:** declare each in turn on a host whose probe reports the mode supported; read
-the worker reports.
+**Calls:** run all three declarations on DSH Standard or Workbench to check preset
+precedence. On other hosts check each supported mode and any documented rejection.
+Read the worker reports.
 
 ```text
 graph_declare({ "declaration": <Declaration A> })
@@ -2391,7 +2395,13 @@ graph_status({ "graph_id": "graph-v3-presentation-discover-221", "format": "json
 
 **Expected by host:**
 
-- **native (all supporting hosts).** Neither broker tool is visible; the authorized
+- **DSH Standard and Workbench.** For all three declarations, expect the Outcome
+  Worker’s role preload (`read` and `write` where available), `graph_worker_tools`,
+  and `graph_submit_outcome`. Verify that `graph_worker_code` is absent. Describe an
+  authorized deferred tool and check its schema on the next step. The compiled
+  plan still records the declared presentation. Apply the following mode-specific
+  expectations only on hosts and presets which honor that field.
+- **native (hosts honoring node presentation).** Neither broker tool is visible; the authorized
   tool schemas are presented directly; `graph_submit_outcome` still settles the
   attempt. Omitting `toolPresentation` behaves exactly like `native`.
 - **discover (DSH and opencode 2).** `graph_worker_tools` is visible and

@@ -58,17 +58,11 @@ Select the actual host before generating a role or declaration:
 | OpenCode 1.x | Native worker tools and `graph_submit_outcome` | Omit `toolPresentation`; explicit presentation is unsupported |
 | OpenCode 2 | Native worker tools and `graph_submit_outcome` | `native` / `discover`; code mode is unsupported |
 | Pi | Native worker tools and `graph_submit_outcome` | `native` / `discover`; code mode is unsupported |
-| dsh | Authorized native tools, rolebox capabilities and `graph_submit_outcome` | `native` / `discover` / `code` |
+| DSH Standard / Workbench | Role-authorized preset tools, `graph_worker_tools` and `graph_submit_outcome` | Role-owned discovery with optional `tool_preload` in each role manifest |
+| Other DSH presets supporting worker presentation | Host-available task tools and `graph_submit_outcome` | `native` / `discover` / `code` |
 | Codex | The rolebox MCP server does not own graph worker sessions | Do not declare rolebox graphs; use a non-graph role and the host's own collaboration tools |
 
-For ordinary workspace work, omit both `tools` and `toolPresentation` on the
-node to retain the host's native baseline. Extra integrations require the actual
-registered host tool names in `tools`, never assumed names such as `Write`,
-`Edit`, or `Bash`. A grant does not install a tool. With explicit presentation,
-OpenCode 2/Pi use `bash` and `graph_submit_outcome` as their baseline; declare any
-additional tools and verify the host supports that mode. On dsh, task tools inherit
-the parent's authorization and remain subject to role and host permissions; the legacy
-node `tools` list is not an additional restriction. See `docs/worker-tools.md`.
+Omit `tools` and `toolPresentation` on ordinary workspace nodes. In DSH Standard and Workbench the preset supplies the tool catalog and the selected worker role supplies its permissions and optional `tool_preload`. The parent role can delegate to a writer even when it cannot write itself. For other hosts, check the installed runtime's support for explicit presentation and its task-tool catalog.
 
 ## Declarer and worker split
 
@@ -85,12 +79,7 @@ among them).
   target host's names and follow the worker's job. Denying file-edit tools while
   allowing a shell does not enforce read-only execution.
 
-Inside a graph, extra capabilities use the **node grant** together with the
-host's baseline and permission enforcement: a declared node `tools` list names extra **host** tools
-only, and a `graph_`-prefixed name in that list admits nothing because the graph
-namespace is refused before the entries are consulted
-(`isGraphFaceToolName` / `declaredToolsAllow`). A node that genuinely needs a
-host capability declares that tool itself; the worker baseline needs none.
+Choose a role whose permissions and host registrations cover the task. On DSH Standard and Workbench the worker discovers additional tools using `graph_worker_tools`. The graph's legacy `tools` field grants no capabilities.
 
 ## The v3 declaration grammar
 
@@ -123,8 +112,8 @@ declaration**; there is no incremental node/edge construction tool.
 | `budget` | No | `timeout_ms`, `max_input_tokens`, `max_output_tokens`, `max_cost_usd`; `max_retries` is refused by name |
 | `inputs` | No | The accepted results this node consumes, each `{from, outcome, when?: "triggered"}`, resolved at compile time |
 | `join` | No | `{strategy: "all"}`, `{strategy: "any"}` or `{strategy: "quorum", quorum: N}` |
-| `tools` | No | A **string array** of extra host tool names (or trailing-`*` prefixes) beyond the worker baseline; absent means baseline only |
-| `toolPresentation` | No | `{mode: "native" | "discover" | "code", preload?: string[]}`; host support must be checked, and preloads must be covered by `tools` |
+| `tools` | No | Legacy string array accepted by the graph grammar. On DSH Standard / Workbench permissions come from the worker role and host |
+| `toolPresentation` | No | `{mode: "native" | "discover" | "code", preload?: string[]}`; host-dependent. DSH Standard / Workbench apply role-owned discovery to all nodes |
 | `contractRef` | No | The exact contract identity the node is bound to |
 
 ### Outcome, edge and input details
@@ -210,7 +199,7 @@ authorize paid evaluation or manufacture missing transcripts.
 Replace `name` with the request identity and replace each prompt placeholder with
 the real brief for the current snapshot; keep the pinned node ids, agents,
 declared outcomes, explicit completion, accepted-result inputs and the loop
-group. Select host-specific extra tool grants only when the task needs them. The block is intentionally unindented — the opening fence at
+group. Use the target role's permissions and the host's registered catalog for the task. The block is intentionally unindented — the opening fence at
 column 0, the JSON object on the very next line and the closing fence at column 0
 — because the contract test's reader matches exactly that shape.
 
@@ -468,8 +457,7 @@ context to act alone:
 - [ ] Every cycle sits inside one `loop_groups` entry with a positive
       `max_traversals`, a declared `continuation_outcome` and a declared
       `exit_outcome`; continuation edges stay inside the group.
-- [ ] Workspace-only nodes omit `tools` and `toolPresentation`; extra grants
-      use actual registered host names. No graph-face name appears in `tools`.
+- [ ] Workspace-only nodes omit `tools` and `toolPresentation`. Any DSH first-turn hints belong to the target role and use registered names.
 - [ ] The selected host supports the workflow and its authorized native task tools.
       A Codex role does not rely on rolebox graph execution.
 - [ ] Node briefs contain domain instructions, not copies of the runtime handoff.

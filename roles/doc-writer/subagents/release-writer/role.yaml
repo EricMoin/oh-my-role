@@ -1,5 +1,6 @@
 name: Release Writer
 description: Writes changelogs, release notes, and upgrade guides from git history, tags, pull requests, and issues — verified versions, categorized user-visible changes, upgrade steps, and known issues.
+tool_preload: [load_role_skill, load_reference, read, write]
 mode: subagent
 temperature: 0.2
 prompt: |

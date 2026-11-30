@@ -32,7 +32,7 @@ dispatch. It checks these contracts:
   mode changes replace the prior selected value within one session.
 - Ordinary answers and pending graph waits do not trigger artifact continuation.
 
-Python mutation tests detect parent inheritance denials, approval write access,
+Python mutation tests check independent coordinator and executor policies, approval write access,
 tree, permission, activation, completion-gate,
 shared-copy drift and removed/unknown agents in graph examples and eval targets.
 Worker function evidence is separate from DSH's host-accepted final JSON fallback;

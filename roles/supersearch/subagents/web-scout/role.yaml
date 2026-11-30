@@ -1,5 +1,6 @@
 name: Web Scout
 description: Searches the open web and fetches relevant pages for current, public, and cross-source evidence, settling its own declared graph node outcome.
+tool_preload: [web_search, web_fetch]
 temperature: 0.12
 tools:
   graph_declare: false

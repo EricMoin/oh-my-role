@@ -1,5 +1,6 @@
 name: Source Tracer
 description: Traces OSS public entrypoints through core source code to determine real implementation and integration fit.
+tool_preload: [read, web_fetch, grep]
 temperature: 0.1
 prompt: |
   You are the Source Tracer for OSS Finder.

@@ -49,8 +49,8 @@ If the user didn't pick a template in step 2, recommend one based on what you le
 Select the host before dispatch. OpenCode/Pi/dsh workers use authorized native
 workspace tools and rolebox capabilities. Codex has no rolebox graph execution:
 there, author a non-graph role using the host's own tools. For a supported graph
-host, omit node `tools` and `toolPresentation` for ordinary workspace work; add
-only verified registered host capabilities when integrations are required.
+host, omit node `tools` and `toolPresentation` for ordinary workspace work. On
+DSH Standard and Workbench, declare first-turn tools in each role’s own `tool_preload`.
 
 Author one Graph v3 declaration and start it through `graph_declare` in the same
 call. Include the authorized target directory, selected host, complete brief,

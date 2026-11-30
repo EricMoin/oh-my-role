@@ -1,5 +1,6 @@
 name: Local Scout
 description: Searches local files, code, git history, session history, and local artifacts for evidence, settling its own declared graph node outcome.
+tool_preload: [read, grep, glob]
 temperature: 0.1
 tools:
   graph_declare: false

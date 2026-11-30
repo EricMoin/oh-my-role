@@ -30,6 +30,7 @@ the Graph v3 declaration grammar that replaced role-level orchestration lives in
 | `temperature` | `number` (0.0–2.0) | NO | — | YES | Sampling temperature for the model. |
 | `top_p` | `number` (0.0–1.0) | NO | — | YES | Top-p (nucleus) sampling parameter. |
 | `permission` | `PermissionConfig` | NO | — | YES | Tool permission controls (allow/deny lists). |
+| `tool_preload` | `string[]` | NO | See below | NO | Tools to show on the first DSH Standard or Workbench turn. |
 | `tools` | `Record<string, boolean>` | NO | — | YES | Tool enable/disable map. The machine-checkable declarer/worker split marker of a Graph v3 role — see below. |
 | `skills` | `string[]` | NO | — | NO | Rolebox-local skill names resolved from the role's `skills/` directory. |
 | `opencode_skills` | `string[]` | NO | — | NO | Opencode-global skill names resolved from the global skills directory. |
@@ -78,6 +79,7 @@ Graph v3 outcome protocol. They are documented under
 | `temperature` | `number` (0.0–2.0) | NO | inherits from parent | YES | Temperature override. Falls back to parent's value. |
 | `top_p` | `number` (0.0–1.0) | NO | inherits from parent | YES | Top-p override. Falls back to parent's value. |
 | `permission` | `PermissionConfig` | NO | inherits from parent | YES | Permission override. Falls back to parent's value. |
+| `tool_preload` | `string[]` | NO | See below | NO | This child’s own initial tools. |
 | `tools` | `Record<string, boolean>` | NO | inherits from parent | YES | Tools override. A worker subagent declares the inverse of its declaring role's split. |
 | `skills` | `string[]` | NO | — | NO | Rolebox-local skill names for this subagent. |
 | `opencode_skills` | `string[]` | NO | — | NO | Opencode-global skill names for this subagent. |
@@ -88,6 +90,12 @@ Graph v3 outcome protocol. They are documented under
 | `subagents` | `SubAgentConfig[]` | NO | — | NO | Nested subagent definitions (recursive). |
 
 ---
+
+### First-turn tools on DSH Standard and Workbench
+
+A selected role starts with the available, authorized tools among `load_role_skill`, `load_reference` and `read`. Set `tool_preload: [load_role_skill, load_reference, read, write]` on a worker that writes artifacts, or `tool_preload: []` on a worker that only returns an outcome. The main session receives `role_tools`. A graph worker receives `graph_worker_tools` and `graph_submit_outcome`. Search the directory and describe an exact name to see its schema on the next turn.
+
+Each list accepts up to 32 exact tool names. Inline and directory children own their lists. The role's `tools` policy and the host determine availability. On DSH the parent graph names the worker and its task and outcomes; the worker's role defines its startup tools.
 
 ## The `tools:` split — the machine-checkable marker
 
@@ -131,13 +139,10 @@ tools:
   Bash: true
 ```
 
-Inside a graph the binding boundary is the **node** grant recorded in the
-declaration, not this manifest map: a dispatched worker's graph face grants
-`graph_submit_outcome`. The four
-declarer tools refuse workers; additional worker discovery/code entries depend on
-the host presentation described in `../graph-protocol.md`. A node's `tools` list
-names extra **host** tools only. The five protocol tools and their request
-shapes are documented in `../graph-protocol.md`.
+A worker submits its own declared outcome with `graph_submit_outcome`. In DSH
+Standard and Workbench, use the worker role’s `tools` policy for task tools and
+its `tool_preload` for first-turn schemas. The worker can discover more authorized
+tools with `graph_worker_tools`. See `../graph-protocol.md` for other hosts.
 
 ---
 
@@ -151,8 +156,8 @@ following concepts are **not** role.yaml fields:
   `nodes` array and the `edges` array.
 - **Nodes and outcomes.** Each node declares `id`, `agent`, `prompt`, at least
   one `outcomes` entry and `completion: {mode: "explicit"}`. A node's `tools` is
-  the declaration grammar's **string array** of extra host tool names — a
-  different shape from this file's role-level `tools:` boolean map.
+  an optional legacy string array. Under DSH Standard and Workbench the role’s
+  own `tools:` boolean map determines access.
 - **Routes.** Every edge is `{from, to, outcome}` and binds one outcome its
   source node declares. There is no implicit edge and no condition field.
 - **Inputs and joins.** A consumer declares `inputs: [{from, outcome}]`; a

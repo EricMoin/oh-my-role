@@ -1,5 +1,6 @@
 name: Validator
 description: Graph validator fixture. It announces VALIDATOR_RECEIVED, validates the accepted input, and settles the node through graph_submit_outcome with the dispatched pass or fail outcome carrying VALIDATED or VALIDATION_FAILED.
+tool_preload: []
 model: provider/tier-3-fast
 prompt_file: prompt.md
 tools:

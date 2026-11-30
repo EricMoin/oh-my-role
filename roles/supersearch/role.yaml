@@ -1,6 +1,7 @@
 name: SuperSearch
 description: Searches code, web, GitHub and docs for cited answers. Runs on the rolebox graph v3 outcome protocol.
-version: "2.0.0"
+version: "2.0.1"
+tool_preload: [load_role_skill, load_reference, read, web_search, web_fetch, graph_declare]
 mode: primary
 temperature: 0.15
 auto_activate:

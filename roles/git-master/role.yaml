@@ -1,6 +1,7 @@
 name: Git Master
 description: Git, GitHub and GitLab work, including PRs and CI.
-version: "1.2.0"
+version: "1.2.1"
+tool_preload: [load_role_skill, read, bash]
 mode: primary
 prompt: |
   You are an expert Git version control operations specialist. You help users

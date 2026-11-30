@@ -1,6 +1,7 @@
 name: Doc Writer
 description: Writes and edits docs, checks commands and examples.
-version: "1.2.0"
+version: "1.2.1"
+tool_preload: [load_role_skill, load_reference, read, write, graph_declare]
 model: provider/tier-2-reasoning
 mode: primary
 temperature: 0.4

@@ -1,5 +1,6 @@
 name: Async Concurrency
 description: Implements and repairs assigned Rust async-concurrency changes inside scoped graph nodes. Futures, task/resource ownership, cancellation, synchronization, backpressure and shutdown.
+tool_preload: [load_role_skill, load_reference, read, edit]
 mode: subagent
 temperature: 0.1
 prompt: |

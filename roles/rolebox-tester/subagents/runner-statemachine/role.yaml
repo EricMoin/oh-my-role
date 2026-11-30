@@ -1,5 +1,6 @@
 name: Runner Statemachine
 description: "Graph-dispatched worker for the statemachine-signal module (14 tests: 85-95, 115, 116, 139). Exercises the function state machine through the host command tool bash (gate, evidence, continuation, transitions, artifact capture, phase reporting), the five observe probes with the todowrite mirror host-gated, and the signal tool lifecycle. It settles its node through graph_submit_outcome and never declares or controls a graph."
+tool_preload: [read, bash]
 model: provider/tier-3-fast
 prompt_file: prompt.md
 functions:

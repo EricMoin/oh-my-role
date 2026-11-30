@@ -1,5 +1,6 @@
 name: Source Tracer
 description: Investigates AOSP source code, AndroidX/Jetpack library internals, third-party library implementation details, undocumented Compose behavior, and version-specific bugs through source-level tracing and reproducible experiments.
+tool_preload: [load_role_skill, load_reference, read, grep]
 temperature: 0.2
 tools:
   graph_declare: false

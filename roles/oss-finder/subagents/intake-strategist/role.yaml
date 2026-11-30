@@ -1,5 +1,6 @@
 name: Intake Strategist
 description: Clarifies OSS search/adoption briefs and identifies missing constraints before discovery.
+tool_preload: [read]
 temperature: 0.1
 prompt: |
   You are the Intake Strategist for OSS Finder.

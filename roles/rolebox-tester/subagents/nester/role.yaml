@@ -1,5 +1,6 @@
 name: Nester
 description: Registration-only fixture for the nested-agent roster. It reports its own registration and its nested grandchild's registration and never dispatches recursively; the grandchild stays installed as the nested descendant.
+tool_preload: []
 model: provider/tier-3-fast
 prompt_file: prompt.md
 tools:

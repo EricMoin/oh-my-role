@@ -76,6 +76,8 @@ tools:
   graph_submit_outcome: false
 ```
 
+For DSH Standard and Workbench, put frequent first-turn tools in the role that uses them, for example `tool_preload: [load_role_skill, load_reference, read, write]` for a writer. A selected role with no list starts with the available loaders and `read`. Graph nodes discover other tools with `graph_worker_tools`; the main role uses `role_tools`. Scope access with the role's `tools` map.
+
 A declaring role holds the four declarer tools `true` and `graph_submit_outcome` `false`; a worker holds the inverse. OpenCode/Pi/dsh workers use their authorized native tools and rolebox capabilities; the current Codex adapter cannot execute graphs. Every role that orchestrates also ships a Graph v3 declaration, authored per request through `graph_declare` with per-node outcomes, explicit completion, outcome-bound edges and a `loop_groups` entry for each cycle. The runtime injects the node's declared outcome IDs, data schema identities/versions, acceptance requirements, completion policy and attempt handoff; keep domain report fields and outcome meanings in role resources. The validation catalog retires a `graph:` block (Rule 1, ERROR); `collaboration:` is a legacy schema-compat mirror with no runtime effect.
 
 ## Collaboration & Memory Blocks

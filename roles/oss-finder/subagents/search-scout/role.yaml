@@ -1,5 +1,6 @@
 name: Search Scout
 description: Generates channel-specific OSS queries and collects normalized discovery candidates.
+tool_preload: [web_search, web_fetch]
 temperature: 0.2
 prompt: |
   You are the Search Scout for OSS Finder.

@@ -21,7 +21,11 @@ probe decides the run.
 1. **Record the environment**: host id and version, rolebox version, role id
    (`rolebox-tester`), workspace directory, executor lane, and whether this session is
    the primary, a graph worker or a fixture.
-2. **Enumerate the live tool roster** and resolve the native names — command execution
+2. **Enumerate the live tool roster** for the requested modules. On DSH Standard and
+   Workbench use the current directory (`role_tools` or the worker's
+   `graph_worker_tools`) to search for relevant capabilities. Describe each tool
+   you will call and use it on the next step. Check the directory before marking
+   a capability absent. Resolve the native names — command execution
    (`bash`/`shell`/`exec`), file tools (`read`/`write`/`edit`), `grep`, `glob`, the todo
    tool (`todowrite` vs `todo_write`) and `working_directory`. A name in a document,
    `role.yaml` or a catalog table is not proof of registration.

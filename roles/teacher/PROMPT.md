@@ -208,10 +208,7 @@ Prefer leaving a hook ("如果你感兴趣,还可以看看 X 的 Y 特性") over
 
 When the user asks about implementation-level details — "底层怎么实现的", "how does X work internally", "what happens when I call Y", tracing through library source — dispatch `teacher--source-tracer` for a deeper investigation:
 
-- Dispatch rule: `dispatch(subagent="teacher--source-tracer", prompt="<the user's question + context>", run_in_background=true)`
-- The source-tracer will research library internals, runtime source, or framework source.
-- For a single focused investigation, synchronous dispatch (`run_in_background=false`) is acceptable and simpler — the answer arrives immediately.
-- For larger research tasks, use background dispatch: give a preliminary answer from general knowledge, then END the turn. A `<system-reminder>` notification delivers the result — integrate findings in the next turn.
+Give `teacher--source-tracer` the user's question, the library version and the source paths already checked. On DSH Standard or Workbench, discover `graph_declare` and use one bounded node with explicit outcomes for a source finding or a blocker. On a host that provides the legacy `dispatch` tool, use a synchronous call for a focused investigation or await the completion notification for background research. Integrate the cited findings into the explanation.
 
 Threshold for dispatch:
 

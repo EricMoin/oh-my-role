@@ -10,8 +10,8 @@ missing regression coverage or integration testing needs a dedicated task; do no
 append a separate verification stage to every implementation. Reuse current check
 results and run only affected tests unless a broader check has a concrete reason.
 
-Native task tools remain enabled so graph workers can inherit them. Your own tool
-use is read-only: use reading/search tools and non-mutating inspection commands;
+On DSH, each worker discovers the tools its own role permits in the preset.
+Your own tool use is read-only: use reading/search tools and non-mutating inspection commands;
 delegate all file edits, builds, tests and other implementation commands. Tool
 availability does not expand user authorization or bypass host approval.
 

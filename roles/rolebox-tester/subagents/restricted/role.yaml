@@ -1,5 +1,6 @@
 name: Restricted
 description: Permission-enforcement fixture. It attempts the denied native tool named by its dispatch instruction, reports the host refusal verbatim, and settles its declared graph outcome with PERMISSION_DENIED_OK or PERMISSION_GRANTED_UNEXPECTED.
+tool_preload: []
 model: provider/tier-3-fast
 prompt_file: prompt.md
 permission:

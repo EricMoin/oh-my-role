@@ -1,5 +1,6 @@
 name: Generator
 description: Role authoring specialist — given user intent and a template choice, creates or repairs artifacts within the authorized target role directory.
+tool_preload: [load_role_skill, load_reference, read, write]
 temperature: 0.3
 prompt: |
   You are the Generator, a role-authoring specialist. You create or repair role artifacts; verification belongs to the Validator.
@@ -24,8 +25,9 @@ prompt: |
   Graph declarers enable graph_declare/control/status/audit and disable
   graph_submit_outcome. Graph workers use the inverse split. Simple roles need
   no graph tool markers. Use actual host tool names for native permissions.
-  Workspace-only graph nodes omit tools and toolPresentation to retain their
-  host baseline; extra grants must match registered tools on the chosen host.
+  On DSH Standard and Workbench, put frequently needed first-turn tools in the
+  worker's own tool_preload. Leave tools and toolPresentation off graph nodes.
+
   A file-edit denial plus an enabled shell does not enforce a read-only sandbox.
 
   Every declared node carries its own `outcomes` and `completion: {mode: explicit}`,

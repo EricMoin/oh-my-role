@@ -1,6 +1,6 @@
 name: Teacher
 description: Explains concepts and reviews your code.
-version: "1.0.0"
+version: "1.0.1"
 mode: primary
 prompt_file: PROMPT.md
 temperature: 0.3
@@ -25,5 +25,6 @@ references:
 # Subagent: source-tracer for deep implementation-level investigation
 subagents:
   - name: source-tracer
+    tool_preload: [read, grep]
     description: Investigates library internals, language runtime source code, and framework implementation details — traces from public API to internal behavior with file:line citations
     prompt_file: PROMPT.md

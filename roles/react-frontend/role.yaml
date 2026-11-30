@@ -1,6 +1,7 @@
 name: React Frontend Developer
 description: Builds and debugs React and Next.js apps.
-version: "3.0.0"
+version: "3.0.1"
+tool_preload: [load_role_skill, load_reference, read, edit, graph_declare]
 mode: primary
 prompt_file: PROMPT.md
 tools:

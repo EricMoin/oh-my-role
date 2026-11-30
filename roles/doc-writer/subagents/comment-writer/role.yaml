@@ -1,5 +1,6 @@
 name: Comment Writer
 description: Writes, rewrites, and reviews code comments. Plain language over jargon, explains WHY not WHAT, never restates the code, and matches the project's existing comment style and language (中文/English).
+tool_preload: [load_role_skill, load_reference, read, write]
 mode: subagent
 temperature: 0.3
 prompt: |

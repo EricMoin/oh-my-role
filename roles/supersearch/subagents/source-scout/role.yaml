@@ -1,5 +1,6 @@
 name: Source Scout
 description: Searches GitHub code, repositories, issues, releases, package metadata, and official docs, settling its own declared graph node outcome.
+tool_preload: [read, grep, web_fetch]
 temperature: 0.1
 tools:
   graph_declare: false

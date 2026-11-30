@@ -1,5 +1,6 @@
 name: Data
 description: "Data department — schema design, migrations, queries, persistence, and data modeling"
+tool_preload: [load_role_skill, load_reference, read, edit]
 model: provider/tier-2-reasoning
 temperature: 0.2
 prompt: |

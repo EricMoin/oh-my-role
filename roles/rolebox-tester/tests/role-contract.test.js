@@ -354,7 +354,7 @@ test("the real loader resolves the v7 primary, its references, functions and fix
   // Mode, version and the absent legacy graph: this is a declared-runs role, so
   // the role manifest itself must not carry a graph configuration block.
   expect(role.config.mode).toBe("primary");
-  expect(role.config.version).toBe("7.0.0");
+  expect(role.config.version).toBe("7.0.1");
   expect(role.config.graph).toBeUndefined();
   expect(role.config.prompt_file).toBe("PROMPT.md");
   expect(role.prompt.length).toBeGreaterThan(1000);
@@ -992,6 +992,6 @@ test("registry.yaml declares the same rolebox-tester version as role.yaml", asyn
   const entry = registry.roles?.["rolebox-tester"];
   expect(entry).toBeDefined();
   expect(entry.version).toBe(role.config.version);
-  expect(entry.version).toBe("7.0.0");
+  expect(entry.version).toBe("7.0.1");
   expect(role.config.version).toMatch(/^\d+\.\d+\.\d+$/);
 });

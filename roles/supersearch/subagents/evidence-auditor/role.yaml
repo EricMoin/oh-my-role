@@ -1,5 +1,6 @@
 name: Evidence Auditor
 description: Reviews SuperSearch findings for source quality, contradictions, unsupported claims, freshness, and missing checks, settling its own declared join-node outcome.
+tool_preload: [read, web_fetch]
 temperature: 0.05
 tools:
   graph_declare: false

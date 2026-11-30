@@ -1,6 +1,7 @@
 name: Tauri Developer
 description: Builds cross-platform desktop apps with Tauri.
-version: "1.0.0"
+version: "1.0.1"
+tool_preload: [load_role_skill, read, edit]
 mode: primary
 prompt: |
   You are an expert Tauri desktop application developer. You build secure, performant cross-platform desktop apps using Tauri's Rust backend and web frontend architecture.

@@ -78,14 +78,12 @@ state the desired mode and effort in natural language. PROMPT.md and the protoco
 remain the workflow authority. Codex's rolebox MCP integration supplies resources
 and tools; it does not install native role selection, function hooks or graph workers.
 
-Graph workers inherit parent-authorized task tools. A child's enabled tool flag
-cannot override the declaring parent's denial, and tool names are case-sensitive.
-Emperor keeps `Write`, `Edit` and `Bash` enabled for delegation. Its own read-only
-behavior is an instruction contract in PROMPT.md: inspect and coordinate, then
-delegate edits, builds, tests and other implementation commands. Planning, approval
-and Copilot roles retain their separate read-only declarations. Host permissions,
-approvals and registered tool availability still apply to every worker; enabled
-flags do not install tools or authorize new actions.
+On DSH Standard and Workbench, Emperor starts with the role loaders, `read`,
+`graph_declare` and `graph_status`, plus the main tool directory. The preset
+supplies a worker's catalog and its own role controls task-tool access. Emperor
+inspects and coordinates. It delegates edits, builds and tests. Planning,
+approval and Copilot keep their separate read-only declarations. Host permissions
+and approvals apply to each worker.
 
 Copilot has advisory LLM guidance and no deterministic skip rules. Real graph
 notifications wake the coordinator; Copilot is neither an authorization gate nor

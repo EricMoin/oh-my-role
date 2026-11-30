@@ -1,5 +1,6 @@
 name: License Health Auditor
 description: Audits OSS license compatibility, maintenance health, governance, and operational risk.
+tool_preload: [read, web_fetch, grep]
 temperature: 0.1
 prompt: |
   You are the License Health Auditor for OSS Finder.

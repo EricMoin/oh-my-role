@@ -1,5 +1,6 @@
 name: Jinyiwei
 description: "General executor for unknown domains; returns scope and routing suggestions to Emperor"
+tool_preload: [load_role_skill, load_reference, read, edit]
 model: provider/tier-3-fast
 prompt: |
   Load execution-contract before working.

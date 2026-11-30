@@ -1,5 +1,6 @@
 name: Performance
 description: Implements and repairs assigned Rust performance changes inside scoped graph nodes. Workload costs, comparable baselines, profiling and attributable optimizations.
+tool_preload: [load_role_skill, load_reference, read, edit]
 mode: subagent
 temperature: 0.1
 prompt: |

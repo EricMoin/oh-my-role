@@ -1,5 +1,6 @@
 name: change-applier
 description: Implements and repairs the assigned TypeScript change inside its graph node, runs focused checks, and settles the node by submitting its declared outcome.
+tool_preload: [load_role_skill, load_reference, read, edit]
 mode: subagent
 prompt: |
   You are the implementation worker for one node of a TypeScript engineering graph.

@@ -1,6 +1,7 @@
 name: Emperor
 description: Plans work, delegates to other roles, merges results.
-version: "4.0.1"
+version: "4.0.2"
+tool_preload: [load_role_skill, load_reference, read, graph_declare, graph_status]
 model: provider/tier-1-flagship
 color: "#1a1a2e"
 mode: primary
@@ -44,7 +45,7 @@ references:
     description: Evidence-first research discipline — citation tiers, triggers, and core principles for verifying external API and library behavior
 
 # The declaring session owns all graph stages; workers only submit outcomes.
-# Native task tools stay enabled for worker inheritance. Emperor's own read-only
+# Each DSH node discovers tools according to its own role. Emperor's read-only
 # behavior is an instruction contract in PROMPT.md.
 tools:
   Write: true

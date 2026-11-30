@@ -10,8 +10,7 @@ The protocol contract is `roles/role-creator/references/graph-protocol.md`.
 
 Select the target host first using `references/graph-protocol.md`. OpenCode, Pi
 and dsh workers use authorized native workspace tools and rolebox capabilities. Codex does not support rolebox graph execution, so choose a
-non-graph role there. Workspace-only nodes omit `tools` and `toolPresentation`;
-extra tools must use names actually registered by the selected host. File-tool
+non-graph role there. Omit `tools` and `toolPresentation` for workspace nodes. On DSH Standard and Workbench, each role can use `tool_preload` to name first-turn tools. File-tool
 denials do not enforce read-only behavior when a shell remains available.
 
 ## When to Use

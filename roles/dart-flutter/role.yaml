@@ -1,6 +1,7 @@
 name: Dart & Flutter Engineering Lead
 description: Builds and ships Dart and Flutter apps.
-version: "4.0.0"
+version: "4.0.1"
+tool_preload: [load_role_skill, load_reference, read, edit, graph_declare]
 # Model: recommended tier-2-reasoning or equivalent
 # The registry entry omits the model ID to avoid coupling to provider-specific identifiers.
 mode: primary

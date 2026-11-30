@@ -47,7 +47,10 @@ but is not activated in this session.
    a primary, a graph worker or a fixture. A graph worker reports only the tool face
    it actually received.
 2. **Enumerate the tool roster.** Read the live tool list / system prompts for exact
-   names. Match against the candidate names in the table below; record the resolved
+   names. On DSH Standard and Workbench, search the session’s directory for each
+   family under test. Describe the exact name before the probe call. A deferred
+   tool can be available even when the first request omitted its schema.
+   Match against the candidate names in the table below; record the resolved
    native name for the command/file/todo family rather than assuming `bash`,
    `todowrite` or `working_directory`.
 3. **Probe cheaply and read-only.** Use the probe call in the table where one is
@@ -146,6 +149,9 @@ apply (for example a worker face on a host with no worker sessions).
 
 Notes on the cells that are easy to misread:
 
+- **DSH Standard and Workbench worker presentation.** Test 221 records role-owned
+  discovery for all three declarations. The role's own `tool_preload` determines
+  which authorized task schemas appear with the discovery and outcome tools.
 - **opencode 1.x worker presentation.** The 1.x plugin API cannot filter a worker's
   tools independently of permissions, so an explicit `toolPresentation` is refused.
   That documented refusal is a PASS in test 221; a 1.x worker keeps native tools and

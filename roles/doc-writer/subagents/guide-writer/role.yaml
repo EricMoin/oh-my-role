@@ -1,5 +1,6 @@
 name: Guide Writer
 description: Writes task-focused guides and runbooks — quickstarts, tutorials, how-tos, concept pages, and READMEs — with verified commands, expected results, platform notes, and recovery paths.
+tool_preload: [load_role_skill, load_reference, read, write]
 mode: subagent
 temperature: 0.4
 prompt: |
