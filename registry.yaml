@@ -79,7 +79,7 @@ roles:
     tags: [documentation, writing, editing, prose, api-docs, readme, adr,
         changelog, subagents, chinese, humanizer, quality-gate, staging, publish-gate]
   deepseek-whale-girl:
-    version: "1.0.0"
+    version: "1.1.0"
     description: DeepSeek 鲸鱼娘 (whale-chan) persona role — a smart-but-lazy, 
       tsundere-sweet whale-girl AI companion persona that stays a fully capable 
       coding, reasoning, and analysis assistant. Chinese-language (中文) persona.
