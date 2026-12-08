@@ -1,0 +1,21 @@
+name: Copilot
+description: Holda Moin 的 copilot 协作子代理，只在进行 copilot 协作时调用，负责回应其他 agent 并给下一步指令。
+tool_preload: [load_role_skill, read]
+mode: subagent
+temperature: 0.3
+prompt_file: PROMPT.md
+tools:
+  graph_declare: false
+  graph_control: false
+  graph_status: false
+  graph_audit: false
+  graph_submit_outcome: true
+  Write: false
+  Edit: false
+  Bash: false
+permission:
+  allow:
+    - graph_submit_outcome
+    - Read
+    - Grep
+    - Glob

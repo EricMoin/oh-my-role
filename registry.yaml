@@ -84,6 +84,10 @@ roles:
       tsundere-sweet whale-girl AI companion persona that stays a fully capable 
       coding, reasoning, and analysis assistant. Chinese-language (中文) persona.
     tags: [persona, roleplay, companion, character, deepseek, chinese]
+  holda-moin:
+    version: "0.1.0"
+    description: Holda Moin 人格角色骨架，待补充身份、性格、语气与边界。
+    tags: [persona, roleplay, character, skeleton]
   typescript-engineer:
     version: "2.1.1"
     description: Builds and debugs TypeScript, types and packages.

@@ -1,0 +1,22 @@
+name: Reviewer
+description: Coder 的审查子代理，负责独立检查实现与测试的正确性和风险。
+tool_preload: [load_role_skill, load_reference, read, bash]
+mode: subagent
+temperature: 0.1
+prompt_file: PROMPT.md
+tools:
+  graph_declare: false
+  graph_control: false
+  graph_status: false
+  graph_audit: false
+  graph_submit_outcome: true
+  Write: false
+  Edit: false
+  Bash: true
+permission:
+  allow:
+    - graph_submit_outcome
+    - Read
+    - Grep
+    - Glob
+    - Bash

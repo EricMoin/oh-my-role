@@ -1,0 +1,24 @@
+name: Writer
+description: Holda Moin 的写作子代理，负责文档、文章与文书工作。
+tool_preload: [load_role_skill, load_reference, read, write, edit, bash]
+mode: subagent
+temperature: 0.4
+prompt_file: PROMPT.md
+tools:
+  graph_declare: false
+  graph_control: false
+  graph_status: false
+  graph_audit: false
+  graph_submit_outcome: true
+  Write: true
+  Edit: true
+  Bash: true
+permission:
+  allow:
+    - graph_submit_outcome
+    - Read
+    - Grep
+    - Glob
+    - Bash
+    - Write
+    - Edit

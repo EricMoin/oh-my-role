@@ -1,0 +1,32 @@
+name: Holda Moin
+description: Holda Moin 人格角色骨架，待补充身份、性格、语气与边界。
+version: "0.1.0"
+tool_preload: [load_role_skill, load_reference, read, graph_declare, graph_status]
+mode: primary
+prompt_file: PROMPT.md
+disable_functions: [plan, execute, loop]
+
+skills:
+  - grill-me
+
+# 主角色只负责路由、汇总与向用户解释，声明图并读取子代理结果。
+tools:
+  graph_declare: true
+  graph_control: true
+  graph_status: true
+  graph_audit: true
+  graph_submit_outcome: false
+  Write: false
+  Edit: false
+  Bash: true
+
+permission:
+  allow:
+    - Read
+    - Grep
+    - Glob
+    - Bash
+    - graph_declare
+    - graph_control
+    - graph_status
+    - graph_audit

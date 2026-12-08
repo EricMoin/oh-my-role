@@ -1,0 +1,25 @@
+name: Coder
+description: Holda Moin 的代码子代理，负责编排 architecture、implement、test-implements、reviewer 四阶段代码交付与轻量任务的快车道实现。
+tool_preload: [load_role_skill, load_reference, read, write, edit, bash]
+mode: subagent
+temperature: 0.2
+prompt_file: PROMPT.md
+# 待后续 Graph 引擎支持子代理嵌套编排后，此处将同步开启 graph_declare / graph_control / graph_status / graph_audit。
+tools:
+  graph_declare: false
+  graph_control: false
+  graph_status: false
+  graph_audit: false
+  graph_submit_outcome: true
+  Write: true
+  Edit: true
+  Bash: true
+permission:
+  allow:
+    - graph_submit_outcome
+    - Read
+    - Grep
+    - Glob
+    - Bash
+    - Write
+    - Edit
