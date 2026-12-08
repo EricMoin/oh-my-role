@@ -378,7 +378,7 @@ declares "graph.orchestration: graph_v2" - key recognized but not yet wired into
 | `inject` | boolean |
 | `max_inject` | integer |
 | `min_relevance` | `"low"` \| `"medium"` \| `"high"` |
-| `scope` | `"workspace"` \| `"role"` \| `"both"` |
+| `scope` | `"workspace"` \| `"workspace_role"` \| `"role"` \| `"both"` |
 
 Unknown fields are ignored; malformed values (wrong type or out-of-vocabulary enum) are reported.
 

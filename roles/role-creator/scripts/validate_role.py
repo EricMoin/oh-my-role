@@ -649,8 +649,8 @@ def _run_tier2(role_dir, role_id, data):
             if 'min_relevance' in memory_block and min_rel not in ('low', 'medium', 'high'):
                 memory_issues.append(f"memory.min_relevance must be one of low|medium|high, got {min_rel!r}")
             scope = memory_block.get('scope')
-            if 'scope' in memory_block and scope not in ('workspace', 'role', 'both'):
-                memory_issues.append(f"memory.scope must be one of workspace|role|both, got {scope!r}")
+            if 'scope' in memory_block and scope not in ('workspace', 'workspace_role', 'role', 'both'):
+                memory_issues.append(f"memory.scope must be one of workspace|workspace_role|role|both, got {scope!r}")
     if memory_issues:
         for mi in memory_issues:
             warn(f"memory config: {mi}")

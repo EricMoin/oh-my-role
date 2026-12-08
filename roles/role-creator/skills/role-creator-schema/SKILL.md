@@ -98,7 +98,7 @@ memory:
   inject: true
   max_inject: 10
   min_relevance: medium              # low | medium | high
-  scope: both                        # workspace | role | both
+  scope: both                        # workspace | workspace_role | role | both
 ```
 
 `collaboration.max_iterations` is legacy v1 schema compatibility only — runtime loop bounds are enforced by a `loop_groups` entry's required `max_traversals`, never by this field. `termination.any_of` / `termination.all_of` entries are `{ max_iterations: int }` or `{ result_matches: { agent, contains } }`.

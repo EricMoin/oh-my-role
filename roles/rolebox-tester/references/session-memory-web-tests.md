@@ -380,10 +380,10 @@ different id, is a FAIL.
 The memory module is twelve tests: 59, 60, 61, 62, 63, 64, 108, 245, 246, 247, 248
 and 249. The canonical tool names are `memory_write`, `memory_recall`,
 `memory_list`, `memory_read` and `memory_update`; resolve each from the live roster.
-The tools work against the workspace's `.rolebox/memory.db`.
+The tools read project entries from `<workspace>/.rolebox/memory.db` and cross-project role entries from `~/.rolebox/memory.db` by default.
 
 **Scope and visibility.** `scope: "workspace"` entries are shared by every role in
-the workspace; `scope: "role"` entries are visible only to the role that wrote them.
+the workspace. Use `workspace_role` for private entries in this workspace and `role` for private entries shared across this role’s workspaces.
 Visibility is enforced by search, list, read and update, including reads by id. With
 no active role, only workspace entries are visible and a role-scoped write is
 refused with `Cannot write role-scoped memory without an active role.`. A role never

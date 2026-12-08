@@ -223,7 +223,7 @@ Controls session memory injection for the role's sessions.
 | `inject` | `boolean` | NO | Inject relevant memories into the system prompt. |
 | `max_inject` | `integer` | NO | Maximum memories injected per session. |
 | `min_relevance` | `"low" \| "medium" \| "high"` | NO | Relevance floor for injection. |
-| `scope` | `"workspace" \| "role" \| "both"` | NO | Memory scope to inject from. |
+| `scope` | `"workspace" \| "workspace_role" \| "role" \| "both"` | NO | Summary scope. `role` follows the role across projects, `workspace_role` is private to the role in one project, and `both` includes all visible entries. |
 
 ---
 
