@@ -4,18 +4,22 @@ tool_preload: [load_role_skill, load_reference, read, write, edit, bash]
 mode: subagent
 temperature: 0.2
 prompt_file: PROMPT.md
-# 待后续 Graph 引擎支持子代理嵌套编排后，此处将同步开启 graph_declare / graph_control / graph_status / graph_audit。
+# 四阶段 Graph 编排通过角色图派发给 coder 的直接私有子代理；下游四个阶段仍为叶子。
 tools:
-  graph_declare: false
-  graph_control: false
-  graph_status: false
-  graph_audit: false
+  graph_declare: true
+  graph_control: true
+  graph_status: true
+  graph_audit: true
   graph_submit_outcome: true
   Write: true
   Edit: true
   Bash: true
 permission:
   allow:
+    - graph_declare
+    - graph_control
+    - graph_status
+    - graph_audit
     - graph_submit_outcome
     - Read
     - Grep
