@@ -34,6 +34,10 @@ bounds inference cost or improves errors. Use `satisfies` when checking an expre
 against a shape while retaining useful specificity; do not promise that it never affects
 inference. `as T` bypasses part of checking and provides no runtime conversion.
 
+Use the type supplied by a validated codec or service contract when one exists.
+For values sent over a wire or persisted, check which representations survive a round
+trip. See the [type and API checklist](../../references/checklists/types-api.md).
+
 For reusable examples and their limits, read [type-level recipes](references/type-level-recipes.md).
 When inputs lose precision or a generic accepts mismatched combinations, use
 [inference diagnostics](references/inference-diagnostics.md) and its compile-only contract

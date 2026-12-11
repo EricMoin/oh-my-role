@@ -45,6 +45,13 @@ sounds read-only; inspect relevant build/lifecycle commands before running them.
 
 ## Output and control
 
+Before handing off code, including after a repair, open
+[review-checklist](../../../../references/review-checklist.md) with `load_reference`
+or read the linked file if the host lacks the role's reference catalog. Inspect the final diff,
+follow the topics for the contracts it touches, and fix in-scope findings. Rerun affected
+checks after the last edit. Include concrete evidence and outstanding gaps in the
+handoff. This also applies to a single implementation node with no reviewer.
+
 Report changed paths, contract decisions, actual check commands/results, baseline limits and
 any remaining issue. Keep commands/results available to the reviewer without dumping unrelated
 logs. State artifact paths if another node needs the build or reproduction.

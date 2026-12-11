@@ -32,7 +32,8 @@ const { createGraphToolSet } = await engine("src/graph/tools/graph-tools.ts");
 const { parseGraphDeclarationV3 } = await engine("src/graph/compiler/parse-declaration-v3.ts");
 const { compileGraph } = await engine("src/graph/compiler/compile.ts");
 const { discoverRoles } = await engine("src/loader/role-loader.ts");
-const { resolveSkills } = await engine("src/resolver/skill-resolver.ts");
+const { resolveAllRoles } = await engine("src/resolver/orchestrator.ts");
+const { createLoadReferenceTool } = await engine("src/asset/reference-tool.ts");
 const { OutcomeHost } = await engine("src/graph/host/outcome-host.ts");
 const { HostCredentialVault } = await engine("src/graph/host/credential-vault.ts");
 const { engineStateDir } = await engine("src/graph/persistence/paths.ts");
@@ -87,10 +88,11 @@ function tempDir(prefix) {
 
 // ── (a) Role loading through the real loader ────────────────────────────────
 
-test("rolebox loads the role, its two subagents and every declared skill", async () => {
+test("the installed role and both workers resolve their skills and shared review checklist", async () => {
   const directory = tempDir("typescript-role-loader-");
   cpSync(roleDir, join(directory, "typescript-engineer"), { recursive: true });
-  const role = (await discoverRoles(directory)).get("typescript-engineer");
+  const configs = await discoverRoles(directory);
+  const role = configs.get("typescript-engineer");
   expect(role).toBeDefined();
   expect(role.mode).toBe("primary");
 
@@ -130,25 +132,42 @@ test("rolebox loads the role, its two subagents and every declared skill", async
 
   // Every declared skill of the primary and of both children resolves to a real
   // file, and both prompts are substantial.
-  const roleRoot = join(directory, "typescript-engineer");
-  const subjects = [
-    [role, roleRoot],
-    ...role.subagents.map((child) => [
-      child,
-      join(roleRoot, "subagents", child.name),
-    ]),
-  ];
-  for (const [config, path] of subjects) {
-    expect(config.prompt.length).toBeGreaterThan(50);
-    expect(config.skills.length).toBeGreaterThan(0);
-    const resolved = await resolveSkills(
-      config.skills,
-      path,
-      join(directory, "absent-global-skills"),
-    );
-    expect(resolved.map((skill) => skill.name).sort()).toEqual(
-      [...config.skills].sort(),
-    );
+  const [lead] = await resolveAllRoles(configs, {
+    roleboxDir: directory,
+    globalSkillsDir: join(directory, "absent-global-skills"),
+    configDir: join(directory, "absent-config"),
+    builtinDir: join(root, "functions"),
+    roleFunctionsMap: new Map(),
+  });
+  expect(lead.subagents).toHaveLength(role.subagents.length);
+  const referenceLoader = createLoadReferenceTool([lead]);
+  for (const agent of [lead, ...lead.subagents]) {
+    expect(agent.config.prompt.length).toBeGreaterThan(50);
+    expect(agent.config.skills.length).toBeGreaterThan(0);
+    expect(agent.skills.map((skill) => skill.name).sort()).toEqual([...agent.config.skills].sort());
+
+    // Workers get their own catalog and must be able to follow the checklist
+    // in a standalone install, even without the lead's conversation or skills.
+    const context = { agent: agent.id };
+    const catalog = agent.references.map((ref) => ref.name);
+    expect(catalog, agent.id).toContain("review-checklist");
+    const index = await referenceLoader.execute({ name: "review-checklist" }, context);
+    const checklist = index.metadata?.payload;
+    expect(checklist?.scope, agent.id).toBe("role");
+    const links = checklist.content.matchAll(/\]\((?:\.\/)?(checklists\/[\w-]+)\.md\)/g);
+    const topics = new Set(Array.from(links, ([, name]) => name));
+    const publishedTopics = catalog.filter((name) => name.startsWith("checklists/"));
+    expect(topics.size, agent.id).toBeGreaterThan(0);
+    expect([...topics].sort(), agent.id).toEqual(publishedTopics.sort());
+    for (const name of topics) {
+      expect(catalog, agent.id).toContain(name);
+      const result = await referenceLoader.execute({ name }, context);
+      const chapter = result.metadata?.payload;
+      expect(chapter?.scope, `${agent.id}: ${name}`).toBe("role");
+      const installedPath = join(directory, "typescript-engineer", "references", `${name}.md`);
+      expect(chapter.content.trim()).not.toBe("");
+      expect(chapter.content).toBe(readFileSync(installedPath, "utf8"));
+    }
   }
 });
 

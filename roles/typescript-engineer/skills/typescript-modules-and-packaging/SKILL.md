@@ -33,6 +33,10 @@ List the entry points and consumer environments intentionally supported. An inte
 application export is not automatically a published API. Do not add CJS support, browser
 support or a new subpath unless it is required.
 
+For loader-defined plugin entries, compare the exports with the contract for that plugin
+kind. Review any public exports added solely for tests against the
+[architecture checklist](../../references/checklists/architecture.md).
+
 Conditional export keys are evaluated in order. Put a `types` condition before runtime
 fallbacks at the level it describes and `default` last. Dual-format branches may need
 separate declarations even when their textual signatures are identical: declaration module

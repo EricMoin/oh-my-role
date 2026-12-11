@@ -26,6 +26,9 @@ Name public types when doing so improves documentation or error messages. Preser
 literal inference. Do not introduce recursive type machinery merely to avoid an explicit
 argument or a small runtime check.
 
+For generated RPCs and service contracts, derive consumer types from the owning
+declaration. See the [type and API checklist](../../references/checklists/types-api.md).
+
 ## Explore meaningful alternatives when the contract is unsettled
 
 For a consequential API design choice, use [candidate comparison](references/compare-api-candidates.md).

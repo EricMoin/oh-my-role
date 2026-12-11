@@ -41,8 +41,11 @@ is valid negative evidence, not a passing product, and the report is still the c
 outcome. These modes do not own repair routing; record evidence you could not obtain as an
 explicit gap rather than an affirmative verdict.
 
-**review:** Independently assess the changed contract and the required evidence, running
-missing focused checks when appropriate. Submit the declared pass outcome only when the
+**review:** Before issuing a verdict, open [review-checklist](../../../../references/review-checklist.md)
+with `load_reference` or read the linked file if the host lacks the role's reference catalog.
+Select topics from the actual diff, including issues the implementer may have missed.
+Inspect the relevant code and consumer-visible evidence independently,
+running missing focused checks when appropriate. Submit the declared pass outcome only when the
 required acceptance criteria are supported. For concrete fixable defects submit the declared
 revise outcome with stable `items: [{id, file, problem, required_change, evidence}]`. This
 node owns the only repair route, so use it rather than starting a repair yourself. Report

@@ -1,6 +1,6 @@
 name: TypeScript Engineer
-description: Builds and debugs TypeScript, types and packages.
-version: "2.1.1"
+description: Builds, debugs and reviews TypeScript code, APIs and packages.
+version: "2.2.0"
 tool_preload: [load_role_skill, load_reference, read, graph_declare]
 mode: primary
 prompt_file: PROMPT.md
@@ -27,6 +27,9 @@ skills:
   - typescript-api-design
 
 references:
+  review-checklist:
+    path: references/review-checklist.md
+    description: Checks for the final diff and its evidence, used at implementation handoff and independent review.
   toolchain-verification:
     path: references/toolchain-verification.md
     description: Establish compiler, resolver and runtime support from project configuration, current documentation and focused probes.

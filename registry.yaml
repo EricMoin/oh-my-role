@@ -89,8 +89,8 @@ roles:
     description: Holda Moin 人格角色骨架，待补充身份、性格、语气与边界。
     tags: [persona, roleplay, character, skeleton]
   typescript-engineer:
-    version: "2.1.1"
-    description: Builds and debugs TypeScript, types and packages.
+    version: "2.2.0"
+    description: Builds, debugs and reviews TypeScript code, APIs and packages.
     tags:
     - typescript
     - javascript

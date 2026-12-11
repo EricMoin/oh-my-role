@@ -38,6 +38,10 @@ production or consumers load. Diagnose cycles from actual dependency paths; a ba
 shared package can introduce a back-edge. Fix the edge responsible rather than reshaping
 unrelated packages.
 
+In a workspace with separate host/client programs, trace which files each compiler
+includes, down to test helpers. See the [architecture checklist](../../references/checklists/architecture.md)
+for cross-package and cross-target boundaries.
+
 ## References, builds and caches
 
 A referenced TypeScript project has a composite/declaration contract. Check effective

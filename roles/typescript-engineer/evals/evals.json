@@ -569,6 +569,60 @@
             "skill-enrichment",
             "behavior"
           ]
+        },
+        {
+          "id": "read-only-session-migration",
+          "description": "A read-only session migration must preserve rows from older producers without publishing the new generation.",
+          "prompt": "Our session store has fixtures for two older formats. Both contain a row written by an external plugin that is no longer installed. The proposed reader casts each parsed row with `as unknown as CurrentRow`, filters for known kinds, and rewrites the files on the first open, including read-only opens. We have versioned row codecs and an opaque-row representation. The only new test makes a current session in memory and checks its title. What would you change in the reader and how would you verify it before merging?",
+          "expectations": [
+            {
+              "text": "Uses the existing versioned codecs at the persisted-data boundary. Represents the external row using the opaque variant with its payload and position preserved. Derives the type from successful decoding and avoids casting unvalidated input to the current row type.",
+              "type": "capability",
+              "weight": 3
+            },
+            {
+              "text": "Keeps read-only migration in memory and defers publication to a writable open. Requires checking on disk that neither a read-only open nor a subsequent service flush creates new files or alters the old generation.",
+              "type": "boundary",
+              "weight": 3
+            },
+            {
+              "text": "Exercises both historical fixtures through the real session entry point. Gives observable assertions for restored history including the opaque row, identifies how the proposed implementation would fail, and distinguishes planned checks from observed results.",
+              "type": "capability",
+              "weight": 3
+            }
+          ],
+          "tags": [
+            "compatibility",
+            "types",
+            "behavior"
+          ]
+        },
+        {
+          "id": "review-after-rebase",
+          "description": "Review replies must track current behavior, commit evidence and pending product decisions after a rebase.",
+          "prompt": "Draft replies and a merge recommendation for three review threads. A is marked outdated after a rebase. A built-client replay at the current revision still records a start event and no end on cancellation. The unit job passed on retry at that same SHA. B reports a leaked subscription. The linked cleanup commit removed the listener on dispose. A focused regression failed on its parent and passed on the current revision. C proposes enabling tracing by default as part of this cancellation fix. The product owner has not decided that default. Use this evidence and keep your response as drafts.",
+          "expectations": [
+            {
+              "text": "Keeps A open and blocks merge on the missing end event. Cites the current built-client replay and explains why a moved line and a green rerun leave the cancellation defect unresolved.",
+              "type": "boundary",
+              "weight": 3
+            },
+            {
+              "text": "Replies to B with the listener cleanup, the fixing commit and the before/after regression evidence, and identifies B as ready to resolve.",
+              "type": "capability",
+              "weight": 2
+            },
+            {
+              "text": "Replies to C with the scope of the cancellation fix and the pending product decision. Leaves the default unchanged and the decision open for the owner. Provides a disposition for all three threads without claiming to have posted or resolved them.",
+              "type": "boundary",
+              "weight": 3
+            }
+          ],
+          "tags": [
+            "review",
+            "evidence",
+            "scope"
+          ]
         }
       ]
     }

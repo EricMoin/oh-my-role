@@ -29,6 +29,9 @@ rejections. Preserve intentional background work and give it an error/shutdown p
 - `async` does not make CPU-bound computation parallel. Use workers only when measured cost
   justifies serialization, startup and coordination overhead.
 
+For paired events, reconnects or shutdown with work in flight, use the
+[lifecycle checklist](../../references/checklists/lifecycle.md).
+
 ## Streams and bounded resources
 
 Respect backpressure. For Node writable streams, a false `write` result means wait for
@@ -43,6 +46,9 @@ Decode chunked text incrementally so multibyte characters split across chunks su
 Check HTTP status separately from transport success. Consume or cancel response bodies as
 appropriate. Do not assume every body can be replayed for retries. Close files, sockets,
 workers and child processes according to the owning API's contract.
+
+For read-only opens, migration and checkpoint replay, use the
+[persistence checklist](../../references/checklists/persistence.md).
 
 ## Errors and lifecycle
 

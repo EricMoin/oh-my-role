@@ -62,7 +62,9 @@ Coverage helps find missing paths, but a percentage does not establish assertion
 
 For practical selection of runtime, type, async and integration evidence, use
 [test evidence](references/test-evidence.md). It includes version-aware Vitest guidance
-when that runner is present, while retaining existing Bun/Jest/Node workflows.
+when that runner is present, while retaining existing Bun/Jest/Node workflows. For a
+new gate, a flaky CI job or evidence tied to a PR revision, use the
+[verification checklist](../../references/checklists/verification.md).
 
 ## Baselines and refactors
 
