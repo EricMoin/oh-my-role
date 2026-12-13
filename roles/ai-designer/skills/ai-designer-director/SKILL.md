@@ -19,14 +19,26 @@ Use Quick for a bounded, well-specified request and dispatch its execution graph
 
 ## Prepare the design brief
 
-Read `templates/design-state` and `gate-contract` from available references. Give Design and Review the same project baseline and resolved references for the work. Supply `theory/task-flow-review` for tasks involving action, interpretation or choice. Describe the person, starting point and intended outcome in the acceptance criteria, including any circumstances that would change what works for them. For decisions about feedback, recovery or text-field states, supply `theory/interaction-design`. Use `theory/color-composition` for palette decisions, `theory/visual-restraint` for copy and structure, and the typography guidance in `theory/visual-design` for text layout. Include `templates/visual-spec` when the user requests `DESIGN.md`. Standard work without a Context gate still needs this grounding. The runtime supplies declared outcomes, schema identities/versions, attempt handoff, and execution rules. Every node prompt contains:
+Read `templates/design-state` and `gate-contract`. Give Design and Review the same project baseline and the references that apply to the request. Standard work without a Context gate still needs this grounding.
+
+| Decision in the brief | Reference to supply |
+| --- | --- |
+| What the person needs to read, decide or do | `theory/task-flow-review`. Identify the person, starting point, intended outcome and circumstances that could change the decision. |
+| Feedback lifetime, loading, error recovery, input methods or overlays | `theory/interaction-design` |
+| Live updates, editors, nested shortcuts or an action whose target can change | `theory/work-continuity` |
+| Layout, density, aligned controls, nested geometry or reflow | `theory/interface-relationships` |
+| Choosing or drawing icons, refining supplied artwork or explaining a feature visually | `theory/icons-and-artwork` |
+| Palette, copy and structure, or text layout | `theory/color-composition`, `theory/visual-restraint` or `theory/visual-design`, respectively |
+| A requested `DESIGN.md` | `templates/visual-spec` |
+
+The runtime supplies declared outcomes, schema identities/versions, attempt handoff and execution rules. Every node prompt contains the following information.
 
 - The user's request, known constraints, authorized scope, tier, and full current Design State.
 - Its objective, acceptance criteria, write scope (Design only), artifact destination, and expected next gate. Identify refinement versus redesign; for refinement include the baseline and the visual/system properties to preserve.
 - The gate-contract reference path, explicit visual constraints/exceptions from the user, principle-card location, and relevant reference paths. Retain the node's instruction to read and apply its own gate skill when filling in the brief. Design uses `ai-designer-design-gate` and Review uses `ai-designer-review-gate`. Supply the exact registered name or resolved full skill path that the specialist can load.
 - On revision, the latest artifact, every open finding with its retest, and the original brief for a fresh assessment of the whole deliverable.
 
-Carry explicit visual preferences and rejected treatments in Constraints. Keep large evidence and artifacts in files and pass paths plus concise summaries. Beyond the applicable references above, supply further theory only where the task needs it.
+When a brief cites another product, pass along the relationship it illustrates, where it applies and any difference in the target task. Keep the source dimensions and branding attached to their original example. Carry explicit visual preferences and rejected treatments in Constraints. Keep large evidence and artifacts in files and pass paths plus concise summaries. Beyond the applicable references above, supply further theory only where the task needs it.
 
 ## Author and run staged graphs
 

@@ -118,6 +118,7 @@ test('the shipped role resolves from roles/ with four specialists and each resol
 
 test.each([
   'theory/color-composition', 'theory/visual-restraint', 'theory/visual-design',
+  'theory/interface-relationships', 'theory/icons-and-artwork', 'theory/work-continuity',
   'theory/interaction-design', 'theory/task-flow-review', 'templates/visual-spec',
 ])(
   'the director can supply %s and the visual workers can load it outside the role repository',

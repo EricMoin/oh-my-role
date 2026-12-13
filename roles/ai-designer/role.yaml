@@ -1,6 +1,6 @@
 name: AI Designer
 description: Directs specialist design and independent review of product UI, visual specs and interactive prototypes.
-version: "3.10.1"
+version: "3.11.0"
 mode: primary
 prompt_file: PROMPT.md
 functions: []
@@ -29,9 +29,18 @@ references:
   theory/default-design-system:
     path: references/theory/default-design-system.md
     description: Optional Apple-inspired examples of color ramps, semantic mappings, themes and components.
+  theory/icons-and-artwork:
+    path: references/theory/icons-and-artwork.md
+    description: Choosing, drawing and comparing action icons, supplied artwork and feature previews in their intended use.
+  theory/interface-relationships:
+    path: references/theory/interface-relationships.md
+    description: Worked comparisons for alignment, grouping, nested surfaces, simultaneous states and reflow in an assembled interface.
   theory/interaction-design:
     path: references/theory/interaction-design.md
     description: Interaction patterns, feedback, state design, forms, motion, and microcopy.
+  theory/work-continuity:
+    path: references/theory/work-continuity.md
+    description: Preserving the reading position, edit, action target and gesture owner as content or focus changes.
   theory/task-flow-review:
     path: references/theory/task-flow-review.md
     description: How to derive UX checks from a person's task, compare design choices, and verify the effects on the delivered artifact.

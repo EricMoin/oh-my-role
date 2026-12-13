@@ -30,6 +30,8 @@ After a user creates something, ask what happens to it if they made a mistake, t
 
 Action placement follows the scope of the effect. Carbon's table puts collection tools in the toolbar, sorting on a column, and actions on their row or selection. [Carbon data table guidelines](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines)
 
+When the target, focus or content can change while someone is acting, use `theory/work-continuity`. Try the action once with its original context intact and once after the relevant change. Identify which record, revision, draft or reading position the person would reasonably expect to keep.
+
 ## Choose feedback the person can use
 
 First identify what the person needs to know. A button press can acknowledge input while the operation is still pending. Show completion when the result is known. A selected filter and its updated results may already communicate success. Copying a link changes something outside the page, so even a fast copy benefits from explicit confirmation.

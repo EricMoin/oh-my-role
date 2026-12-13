@@ -71,7 +71,7 @@ Design and Review use these cards alongside their own gate skills. Design fixes 
 
 **Gate Question**: What tells the person the action was received, whether it actually succeeded, and what they can do if it fails? Will that cue still be available where their attention goes next?
 
-**Fix Patterns**: Button loading states, progress, optimistic state with undo, inline success/failure, retry.
+**Fix Patterns**: Put pending feedback beside the operation, preserve useful data on failure, and show recovery on a surface that remains available. Check an uncertain result before offering a repeat action.
 
 **Reference**: `theory/task-flow-review` for choosing feedback in context and `theory/interaction-design` for feedback patterns.
 
@@ -107,7 +107,7 @@ Design and Review use these cards alongside their own gate skills. Design fixes 
 
 **Gate Question**: Would the design still work with no data, slow data, bad data, too much data, and failed data?
 
-**Fix Patterns**: State matrix per screen, content-shaped skeletons, empty-state action, inline errors, overflow and truncation rules.
+**Fix Patterns**: Try the state that would change the decision, such as a failed refresh with rows already present or a menu too tall for either side of its trigger. Preserve usable content and access to recovery.
 
 **Reference**: interaction-design.md; anti-patterns.md.
 
@@ -189,13 +189,13 @@ Test the project's or platform's accessible focus treatment on comparable contro
 
 **Use When**: Every visual layout.
 
-**Violation Signs**: Everything has equal emphasis; primary action is not obvious; whitespace does not group meaning.
+**Violation Signs**: An urgent decision disappears among routine details, one equivalent option looks recommended without justification, or spacing detaches a label from its value.
 
 **Gate Question**: Can a reader find the heading, its content and the next group when a long label wraps?
 
 **Fix Patterns**: Reuse a named type role for each repeated job. Align comparable text on one edge. Make the gap within a group smaller than the gap between groups. Recheck the reading order with actual content at the narrow layout and with enlarged text.
 
-**Reference**: `theory/visual-design`.
+**Reference**: `theory/visual-design` for typography and `theory/interface-relationships` for alignment and grouping in the assembled view.
 
 ### Honest Content and Assets
 

@@ -52,54 +52,13 @@ You control hierarchy through seven properties. Each property shifts visual weig
 
 ### Visual Weight Rules
 
-Visual weight determines what the eye sees first. These are not suggestions — they are observed perceptual behaviors:
+Size, contrast, isolation and repetition change what stands out against a particular background. A bright badge repeated down every row can outweigh the one warning that requires action. Read the full frame, identify what looks exceptional, and compare that impression with what the task makes exceptional.
 
-- **Large > Small.** A 48px heading dominates a 16px paragraph. This is the most reliable hierarchy tool.
-- **Dark > Light.** Dark elements on light backgrounds draw the eye before light elements. Invert for dark mode.
-- **Saturated > Desaturated.** A saturated blue button stands out from a gray interface. Saturation is attention.
-- **Irregular > Regular.** A circle in a grid of rectangles draws the eye. An angled element in an orthogonal layout commands attention. Use irregularity sparingly — it loses power when overused.
-- **Isolated > Grouped.** An element surrounded by whitespace has more weight than the same element packed into a cluster. Isolation creates importance. (See § Whitespace & Density)
-- **Filled > Outlined.** A solid button has more visual weight than an outlined (ghost) button. Use filled for primary actions, outlined for secondary.
+### Reading patterns and focal points
 
-### Reading Patterns
+Choose a reading path from the work. A form with one next step benefits from an obvious action. A fare comparison needs equivalent prices, units and restrictions on shared axes so a person can read across alternatives without interpreting visual emphasis as a recommendation. In an activity list, a failure may deserve precedence over the newest successful event. Check how the emphasis should change between those states.
 
-Eye-tracking research reveals two dominant scanning patterns for screen content:
-
-**F-Pattern**: Used when scanning text-heavy pages (articles, search results, documentation). Users read the first line fully, scan down the left edge, read partially across when something catches interest. Design implications: place the most important content in the first line. Front-load headings and bullet points. The left column of a layout gets the most attention.
-
-**Z-Pattern**: Used when scanning pages with less text and more visual blocks (landing pages, dashboards, marketing). The eye moves: top-left → top-right → diagonal to bottom-left → bottom-right. Design implications: place logo/brand top-left, CTA top-right or bottom-right, key content along the diagonal.
-
-**When to Use Which**: F-pattern layouts for content-heavy interfaces (email clients, documentation, news). Z-pattern layouts for conversion-oriented interfaces (landing pages, sign-up flows, marketing). Dashboard interfaces typically use a modified F-pattern with a left navigation column.
-
-### Focal Point
-
-Every screen has exactly one primary focal point — the single element the eye should land on first. If everything is emphasized, nothing is emphasized.
-
-**Establishing focal point**:
-- Make it the largest element (size dominance)
-- Give it the highest contrast (color or value contrast)
-- Surround it with whitespace (isolation)
-- Place it in the upper-left quadrant or center (position)
-
-**Testing focal point**: The squint test. Blur your vision or step back from the screen. The element that remains most visible is your focal point. If the wrong element dominates, adjust size, contrast, or whitespace until the correct element wins.
-
-**Common focal point failures**:
-- Two elements competing for dominance (split attention — the user hesitates)
-- The decorative element outweighing the functional element (a hero image dominating a CTA)
-- Status bar or navigation drawing more attention than the content area
-
-### Hierarchy in Practice
-
-For a typical content page, hierarchy follows this weight order:
-
-1. **Page title**: Largest text, highest weight. Immediately communicates "what is this page?"
-2. **Primary CTA**: High contrast, isolated by whitespace. Communicates "what should I do here?"
-3. **Section headings**: Smaller than page title, larger than body text. Communicate structure.
-4. **Body content**: Standard weight, comfortable reading size. The substance.
-5. **Supporting elements**: Metadata, timestamps, secondary actions. Lowest visual weight, smallest size, most muted color.
-
-Give comparable items the same treatment so people can scan across them. Reserve extra emphasis for the heading, action or state that changes what the reader should attend to.
-
+Try the decision on the frame. Can the reader choose a refundable fare without first opening every row? Does the canceled departure still look available? A blur or squint check can locate a dominant patch of color. Verifying these relationships takes readable text, real states and the person's task. F- and Z-shaped scans can describe particular compositions. The audience's reading direction and the order in which facts become useful are better grounds for placing a label, price or action.
 
 ## Typography in Practice
 
@@ -340,13 +299,13 @@ HSL provides an intuitive framework for generating systematic color palettes:
 
 ## Grid Systems & Layout
 
-Grid systems provide the invisible structure that makes layouts feel ordered, coherent, and professional. A grid is not a constraint — it is a scaffold that accelerates decision-making and guarantees alignment.
+Use a grid when several regions need shared axes. Verify the text starts, visible control edges and gaps after the actual content is present.
 
 ### Column Grids
 
 Column grids divide the viewport into vertical columns with gutters (gaps) between them. Content spans one or more columns. This system creates consistent alignment across all screens and components.
 
-**Standard column counts by viewport**:
+**Example column counts for a responsive page**
 - **Mobile (320–767px)**: 4 columns. Content typically spans all 4 columns, with occasional 2+2 splits for grids and cards.
 - **Tablet (768–1023px)**: 8 columns. Enables side-by-side layouts (4+4), asymmetric layouts (5+3), and narrow content in a centered 6-column span.
 - **Desktop (1024px+)**: 12 columns. Maximum flexibility. Content areas typically span 8–10 columns with sidebar in 2–4 columns. Full-width layouts span all 12.
@@ -401,7 +360,7 @@ Application: Photo cropping, hero layouts, dashboard widget placement. The rule 
 | Tablet | 20–24px | Moderate separation for medium-density layouts |
 | Desktop | 24–32px | Generous gutters for comfortable content separation |
 
-**Max-width constraints**: On very large screens (1440px+), content should not stretch to fill the viewport. Apply a max-width (typically 1200–1440px) and center the grid. This prevents text lines from exceeding readable length and maintains visual cohesion.
+Set a readable measure for prose. A side-by-side comparison or timeline can use additional width when it lets the reader keep related values in view. Inspect the actual reading column and comparison surface separately.
 
 ### Breaking the Grid
 
@@ -416,13 +375,9 @@ Application: Photo cropping, hero layouts, dashboard widget placement. The rule 
 
 Whitespace is the space between elements. It is the most undervalued tool in visual design. Amateur designers fill space; professional designers create space. Whitespace is not empty — it is the design element that makes all other elements comprehensible.
 
-### Active vs. Passive Whitespace
+### Where a visible gap comes from
 
-**Active whitespace**: Intentional space added to create hierarchy, guide attention, and separate content groups. The space around a CTA that gives it prominence. The space between sections that signals "new topic." The margins that prevent content from feeling cramped. Active whitespace is a design decision.
-
-**Passive whitespace**: The space that exists by default — default line spacing, default paragraph margins, default component padding. Passive whitespace is not a decision; it is an absence of decision. Relying solely on passive whitespace produces layouts that feel "okay" but never "designed."
-
-**The distinction matters**: When evaluating a layout, ask: "Did I choose this space, or did it just happen?" Every significant space should be an active choice.
+Read the boundary between groups at normal size. Line height, glyphs, margins, padding and optional content all contribute to the gap a reader sees. A field group can inherit good spacing. If its help text looks attached to the next field, compare it with a sibling that has no hint. Adjust the layer that introduced the extra space and then check both variants.
 
 ### Whitespace as Hierarchy
 
@@ -432,7 +387,7 @@ Whitespace communicates relationships as powerfully as visual weight.
 
 **Isolation principle**: An element surrounded by generous whitespace receives more visual weight and perceived importance. A CTA with 48px of clear space around it commands more attention than the same CTA in a packed layout — even if the CTA itself is identical.
 
-**Progressive spacing**: Increase spacing between elements as you move up the hierarchy. Within a form field group: 4–8px between label and input. Between form fields: 16–24px. Between form sections: 32–48px. Between major page sections: 48–80px. This progression creates natural grouping at multiple scales.
+At each level choose the spacing that keeps the parts of one decision together. Try a checkbox with its label, several options under a question, and two neighboring questions with different amounts of guidance. Preserve the compact option spacing while giving each question a clear beginning. A divider or surface change can already mark that boundary.
 
 ### Information Density Tradeoffs
 
@@ -497,29 +452,11 @@ Images and icons are not decoration. They serve specific communication functions
 - Requirements: consistent illustration style across the product (same line weight, color palette, level of detail), appropriate complexity (simple for small spaces, detailed for hero moments)
 - Avoid: mixing illustration styles within a product, illustrations that require explanation (if you need a label to explain the illustration, the illustration has failed)
 
-**Icons**:
-- Use for: navigation (recognizable action shortcuts), status indicators (success, warning, error), labels (supplementing text with visual cues), actions (edit, delete, share, download)
-- Requirements: consistent style (outlined OR filled, same stroke weight, same corner radius), clarity at small sizes (16–24px), universal recognition (standard metaphors for common actions)
-- The test: an icon that needs a text label to be understood is not communicating. It is decorating. The icon must convey meaning independently, or it must be paired with text permanently — not as a tooltip that requires hover.
+**Icons** help people find actions, recognize objects and distinguish states. Look for the established symbol where the same action already exists. Keep a visible label when the intended audience could reasonably read the symbol another way.
 
 ### Icon Design Principles
 
-**Clarity**: Every icon must be recognizable at its minimum display size (typically 16px). This means simple forms, minimal detail, and clear silhouettes. A magnifying glass reads at 16px; a detailed camera with lens reflections does not.
-
-**Consistency**: All icons in a system share visual properties:
-- Same stroke weight (1.5–2px is standard for UI icons)
-- Same corner radius (sharp, slightly rounded, or fully rounded — pick one)
-- Same grid (design on a consistent pixel grid — 24×24 is standard)
-- Same style (all outlined OR all filled — mixing creates hierarchy confusion)
-- Same optical weight (a filled circle and a detailed outlined icon at the same size have different visual weight — adjust to balance)
-
-**Metaphor**: Icons work through learned metaphor. A floppy disk means "save" to generations who have never seen a floppy disk. A shopping cart means "purchase items." These metaphors are powerful but culturally dependent. A mailbox icon for email is universal in some cultures and unrecognizable in others. When in doubt, pair icons with text.
-
-**States**: Interactive icons need visual states:
-- Default: standard color and opacity
-- Hover: increased contrast or slight color shift
-- Active/Selected: filled (if default is outlined), accent color, or both
-- Disabled: reduced opacity (40–50%) with no interactive cursor
+Use `theory/icons-and-artwork` when choosing or revising a glyph. Judge recognition, optical weight and state meaning together with the neighboring controls at their intended size. A saved bookmark may gain a fill while the adjacent toolbar actions remain outlined.
 
 ### Image Composition for UI
 
@@ -596,23 +533,9 @@ RTL languages (Arabic, Hebrew, Farsi, Urdu) require mirroring the entire layout,
 
 ### Text Expansion
 
-Languages vary dramatically in the space required to express the same content. Design layouts that accommodate expansion without breaking.
+Use the actual translations and fonts when available. Character count is a poor predictor of fit. Compare an everyday label with a long translated action, mixed-script filename or formatted number in the same control. Check where the first line starts, which text wraps, how an inline icon sits beside it and whether the next action remains reachable. When a locale is unavailable, label the stress string as a simulation.
 
-| Language | Expansion vs. English | Example |
-|---|---|---|
-| German | +30% | "Settings" → "Einstellungen" |
-| Finnish | +30–40% | "Search" → "Haku" (shorter), but compound words expand dramatically |
-| French | +15–20% | "Download" → "Télécharger" |
-| Japanese | -30% | Characters are denser — fewer characters convey same meaning |
-| Chinese | -30% | Similar to Japanese |
-| Arabic | +25% | But vertically compact — shorter line height may be possible |
-
-**Design implications**:
-- Buttons must accommodate 30–40% longer text without wrapping or truncating
-- Navigation labels must have flexible widths or graceful truncation with tooltips
-- Table headers must not rely on fixed widths
-- Card layouts must handle varying text lengths without layout shifts
-- Never hard-code content widths — design for flexibility
+If two destinations share a prefix, shortening both at the same end can make them identical. Keep the distinguishing part visible, or expose enough context to choose safely before activation. A filename's suffix may distinguish revisions while the parent folders distinguish two files with the same name. Test the actual pair. Let buttons and rows grow where that preserves readability.
 
 ### Cultural Color Associations
 
@@ -652,10 +575,9 @@ Use this checklist during Phase 7 (Validate) of the design workflow (See ai-desi
 
 ### Hierarchy
 
-- [ ] Is the most important element on each screen the most visually prominent?
-- [ ] Can you identify the primary, secondary, and tertiary hierarchy levels at a glance?
-- [ ] Does the squint test pass? (Blur the screen — can you still see the hierarchy?)
-- [ ] Is there exactly one primary focal point per screen?
+- [ ] Can the reader find the information or action that matters at this step?
+- [ ] When alternatives need comparison, do equivalent values have equal emphasis and a shared reading order?
+- [ ] When the state changes, does a warning or decision gain the prominence its consequence warrants?
 - [ ] Do heading sizes follow a consistent typographic scale?
 
 ### Alignment
@@ -668,10 +590,10 @@ Use this checklist during Phase 7 (Validate) of the design workflow (See ai-desi
 
 ### Consistency
 
-- [ ] Are similar elements treated with identical visual properties?
-- [ ] Do all buttons of the same type share the same size, color, and typography?
+- [ ] Do comparable roles and states read consistently, and can a reader explain meaningful differences?
+- [ ] Do peer controls share a legible size, type and emphasis appropriate to their roles in this view?
 - [ ] Is the spacing system consistent (all values from the same scale)?
-- [ ] Are icon styles uniform (all outlined OR all filled, same weight)?
+- [ ] Can each glyph be recognized beside its peers at its rendered size? Do changes in fill or weight express the intended state or role?
 - [ ] Does the typography use a maximum of 2–3 typeface families?
 
 ### Contrast

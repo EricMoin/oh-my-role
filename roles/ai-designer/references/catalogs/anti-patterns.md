@@ -77,7 +77,7 @@ These are patterns that AI designers are particularly prone to. This section is 
 
 **Why It Happens**: AI treats requirements as a flat list. Without user research or usage data, every feature appears equally important. The result is visual democracy — and visual democracy is visual chaos.
 
-**Instead**: Establish clear hierarchy. One primary action per screen. Two to three secondary actions. Everything else is tertiary or hidden. If you don't have usage data, use task frequency as a proxy. (See ai-designer-visual.md § Visual Hierarchy)
+**Instead**: Identify the decision in this view. Emphasize a clear next action when one exists. For a comparison, keep the facts and actions for equivalent options equally easy to scan. Test a failure or selection that changes what matters. See *Visual Hierarchy* in `theory/visual-design`.
 
 **Detection**: "What is the single most important thing on this screen? Can I point to it instantly?"
 
@@ -397,7 +397,7 @@ Reference: Evil by Design (Nodder), Tragic Design (Shariat), Ruined by Design (M
 
 **Why It Happens**: Loading states are designed after the happy path. Or they're specified but only for full-page loads, not for individual actions.
 
-**Instead**: Every operation taking longer than 300ms needs a loading indicator. Buttons should show inline spinners. Content areas should show skeleton screens. Progress should be determinate when possible. (See ai-designer-interaction.md § Feedback & System Status)
+**Instead**: Choose one cue that identifies the pending operation. Keep usable content during refresh and report progress in measurable units when available. See *Loading States* in `theory/interaction-design`.
 
 **Detection**: "What does the user see between clicking the button and seeing the result?"
 

@@ -33,6 +33,8 @@ These are illustrative choices for a Chinese-language records app. Replace them 
 
 字段名与值共用左边线，垂直间距 4px。相邻字段组留 16px，相邻章节留 32px。
 标签折行时，整组随内容增高，组间距保持一致。
+
+同级记录的金额和单位沿同一列排列；有异常的记录在金额旁保留状态文字。记录详情中的说明可以换行。多列对照表在列已无法辨读时在表内横向滚动，正文和页面操作仍留在原位。
 ```
 
 Use the same test for component details. A shared rule for the appearance of invalid fields belongs in the visual spec. In an HTML upload design, selecting an unsupported file should reveal the error beside the picker, and selecting a supported file should let the user continue. Put that sequence in the working controls and states of the requested HTML. A visual-spec-only task ends with the document.

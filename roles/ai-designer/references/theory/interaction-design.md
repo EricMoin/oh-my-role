@@ -88,8 +88,8 @@ Every microinteraction consists of four parts:
 
 - **Trigger**: system-initiated when an asynchronous operation begins
 - **Rules**: for operations with known duration or percentage, use a determinate progress bar. For operations with unknown duration, use an indeterminate indicator (spinner, pulsing bar, shimmer). Switch from indeterminate to determinate once progress information becomes available.
-- **Feedback**: determinate — bar fills left-to-right, percentage or step label updates. Indeterminate — continuous animation that communicates "working." Both types should be accompanied by a text label describing what's happening ("Uploading photo..." not just a spinner).
-- **Loops and Modes**: completes when the operation finishes. On error, transition to an error state with retry option. On success, briefly show a completion state (checkmark) before dismissing.
+- **Feedback**. Show completed work or a known stage when the operation reports it. Use the Loading States guidance below for an unknown wait. Announce progress accessibly and add visible wording when it tells the user something the surrounding control does not.
+- **Completion**. Confirm the result once it is known. On failure, retain the work the person needs for recovery and offer the next action the system can safely perform.
 
 #### Character Counter
 
@@ -232,31 +232,16 @@ Users must always know what is happening. The system's current state must be vis
 
 ### Loading States
 
-Loading is the most common system state users encounter. Design it well.
+Choose one progress cue per operation where the user is waiting. A panel, its list and its submit button can otherwise appear to be doing three different jobs. Independently updating regions can each show their own state. Keep the surrounding controls and any usable content available.
 
-#### Skeleton Screens
+| Situation | Treatment and check |
+| --- | --- |
+| First load with a predictable layout | A skeleton can reserve the space for the arriving rows or cards. Check that the first real item takes the expected place and that the placeholders cannot be mistaken for operable controls. |
+| Work of unknown extent | Show an indeterminate cue next to the affected action or region. Keep the control's width stable. Add a visible label when it identifies what is pending. Expose an accessible status even if the surrounding visual context is sufficient. |
+| Measurable work | Show the units the operation can report, such as files completed out of the total. If the total becomes unknown or a stage stalls, show the last confirmed result and identify the stage when known. Advance a percentage only with evidence of progress. |
+| Refresh of a populated view | Retain the last usable contents and mark them as updating or out of date as appropriate. If refresh fails, keep a compact notice and recovery action beside them. A full-region error is appropriate when there is no usable content. |
 
-- **Use when**: loading page-level content or complex layouts. The shape and position of content is known before the data arrives.
-- **How**: display gray placeholder shapes that mirror the layout of the incoming content. Animate with a subtle shimmer (left-to-right light sweep) to communicate activity.
-- **Why**: skeleton screens reduce perceived load time compared to blank screens or spinners. They set expectations about the content layout, making the transition from loading to loaded feel smoother.
-
-#### Progress Bars
-
-- **Use when**: operations with known or estimable duration >3 seconds. File uploads, data exports, batch processing.
-- **How**: horizontal bar fills left-to-right. Show percentage and/or descriptive label. Do not let the progress bar stall — if progress is uneven, use a smoothing algorithm to keep it moving. A stalled progress bar is worse than a spinner.
-- **Why**: progress bars communicate both "something is happening" and "how long it will take." They reduce anxiety and abandonment for long operations.
-
-#### Spinners
-
-- **Use when**: indeterminate operations <10 seconds where the layout is unknown or the loading area is small.
-- **How**: animated rotating indicator. Accompany with a text label when the wait exceeds 3 seconds ("Loading your data..."). Center within the loading area.
-- **Why**: spinners communicate "working" but not "how long." They're appropriate for brief, unpredictable waits. For longer waits, they create anxiety — switch to a progress bar or skeleton.
-
-#### Inline Loading
-
-- **Use when**: individual components load independently within an already-rendered page. Lazy-loaded images, asynchronously fetched data panels, search-as-you-type results.
-- **How**: show a loading state within the specific component — a small spinner, a skeleton for that component, or a placeholder. Do not block or gray out the rest of the page.
-- **Why**: inline loading maintains the user's sense of progress. The page is functional; only a small part is updating.
+Exercise the handoff from pending to its settled state. If a save dialog closes, look for the result in the view the person returns to. A durable change visible there may already confirm success. A separate confirmation belongs on a surface that survives the dialog. Keep pending feedback at the operation and persistent problems visible for as long as they affect the task.
 
 ### Success Feedback
 
@@ -274,7 +259,7 @@ Error feedback must be specific, actionable, and positioned near the source of t
 
 - **Inline field errors**: red border on the field, error message below the field, icon within the field. "This email is already registered." Not "Invalid input." Not "Error."
 - **Form-level errors**: summary at the top of the form listing all errors with anchor links to each field. "3 fields need attention:" followed by specific items. This supplements inline errors, it does not replace them.
-- **System errors**: when the backend fails, the network drops, or something unexpected happens. Tell the user what happened in plain language, what they can do about it, and provide a retry mechanism. "We couldn't load your messages. Check your connection and try again." Include a "Retry" button.
+- **Failed operations.** If deletion is rejected, keep or restore the row and its actions. Keep a failed edit and the user's draft together. Explain what happened and offer a safe recovery. If a timeout leaves the outcome unknown, let the person check the current state before offering to repeat an operation that could take effect twice. Place the notice so it remains visible without covering the next action or moving a control under the pointer.
 - **404 / not found**: friendly message, search bar, links to common destinations. Never a raw error page.
 
 **Never**: "Something went wrong." "Error: 500." "An unexpected error occurred." "Oops!" These tell the user nothing and provide no path forward.
@@ -285,7 +270,7 @@ Optimistic UI updates the interface immediately as if the action succeeded, then
 
 - **Appropriate for**: high-confidence, easily reversible actions. Like/unlike. Bookmark. Mark as read. Send a message (the message appears in the chat immediately).
 - **Not appropriate for**: financial transactions, destructive actions, actions with irreversible consequences, actions with a significant failure rate. Do not optimistically show "Payment complete" before the payment processes.
-- **Reconciliation**: if the server confirms success, do nothing (the UI is already correct). If the server returns an error, revert the UI change and show a non-intrusive error. "Couldn't save your bookmark. Try again."
+- **Reconciliation**: if the server confirms success, do nothing (the UI is already correct). If the server confirms rejection, restore the previous state and explain how to recover. If the result is uncertain, keep the pending change identifiable until its status can be checked. "Couldn't save your bookmark. Try again."
 
 ### Empty States
 
@@ -336,9 +321,11 @@ Every additional element on screen increases cognitive load. Progressive disclos
 
 #### Tooltips and Popovers
 
-- **Use when**: a brief explanation is needed that doesn't warrant permanent screen space. Icon meanings, data definitions, feature hints.
-- **Behavior**: hover-triggered on desktop (with 200–300ms delay to avoid accidental triggers). Tap-triggered on mobile (since hover doesn't exist). Dismissible by tapping/clicking elsewhere. Positioned to avoid viewport edges.
-- **Content**: 1–2 sentences maximum. If you need more, use a popover, help panel, or dedicated documentation link.
+A tooltip can name a control on hover or keyboard focus. The control still needs an accessible name. On touch, tapping a familiar Copy button should copy on the first tap. If a person needs an explanation, such as how an estimate was calculated, make that information reachable by activating a labeled help control. Give selectable text, links and other actions a popover or an inline home where the user can interact with them.
+
+Open the overlay from a trigger near a corner, inside a scrolling panel if that is where it lives. Can the reader see the anchor, reach the last item and still see keyboard focus? Include any fixed header, window controls, safe area or on-screen keyboard that reduces available space. Flip to a side that fits. If neither side fits, choose a stable position and constrain the content to scroll or present a larger surface. Check for clipping and for a neighbor painting over the overlay.
+
+For dismissible menus and popovers, exercise outside activation and Escape according to the platform convention. Escape should return keyboard focus to a meaningful control, usually the trigger. When the user clicks another control, let that control receive focus. Check that the first tap after dismissal works.
 
 #### Stepped Flows
 
@@ -349,7 +336,7 @@ Every additional element on screen increases cognitive load. Progressive disclos
 #### Contextual Help
 
 - **Use when**: users need guidance at the exact point of interaction. Complex form fields, first-use of a feature, non-obvious functionality.
-- **Forms**: help text below the field (always visible for complex fields) or info icon that triggers a tooltip. "Your display name is visible to other users."
+- **Forms**: put constraints needed to enter a valid value beside the field. A labeled help control can disclose supplementary detail. "Your display name is visible to other users."
 - **Features**: contextual tip that appears on first use of a feature. Dismissible. Does not reappear after dismissal.
 
 #### Advanced Settings / Show More
@@ -581,7 +568,7 @@ Content reveals or hides from a specific point or edge.
 
 ### When NOT to Animate
 
-- **Initial page load**: users want content, not an entrance show. Render content immediately. If content loads asynchronously, use skeleton screens — not entrance animations.
+- **Initial page load**: users want content, not an entrance show. Render content immediately. When content loads asynchronously, apply the treatment for that operation in *Loading States*.
 - **Purely decorative motion**: remove effects that compete with the task or make frequent actions tiring.
 - **prefers-reduced-motion**: when the user's system setting requests reduced motion, respect it. Replace animations with instant state changes or very subtle fades (crossfade <200ms). Never ignore this preference.
 - **During direct input**: let text, caret and dragged objects respond immediately. Keep focus transitions interruptible. A new keystroke should never restart the field's focus animation.
@@ -607,7 +594,7 @@ The resting state. No user interaction, no system activity, no errors. This is w
 
 #### Hover State
 
-Mouse pointer is over the element. Desktop-only — hover does not exist on touch devices.
+Hover is available when the pointing device supports it. A wide touchscreen can be used with a finger, and a compact window can be used with a mouse. Preserve selection and keyboard focus as input methods change.
 
 - **Visual change**: subtle. Slight background color shift (5–10% darker or lighter), increased shadow (elevation change), cursor change (pointer for clickable, text for editable). Underline appearing for links.
 - **Timing**: instant transition in (<50ms). Slightly slower transition out (100–150ms) to avoid flicker.
@@ -634,18 +621,15 @@ The element is being clicked (mousedown) or tapped (touchstart).
 
 The element cannot be interacted with.
 
-- **Visual change**: reduced opacity (40–50%), desaturated, no hover or focus effects, cursor changes to "not-allowed" on desktop.
-- **Requirement**: explain WHY the element is disabled. A disabled button with no explanation is a dead end. Use a tooltip ("Complete all required fields to continue") or adjacent helper text ("Available after email verification").
-- **Accessibility**: disabled elements should not receive keyboard focus (use `aria-disabled` or `disabled` attribute). Screen readers should announce the element and its disabled state.
+- **Appearance.** Keep an unavailable choice distinguishable from an unselected one. Check the label and icon on their actual background, including an item that is both selected and unavailable.
+- **Explanation.** When the reason is needed to continue, put it where the user can read it with touch or keyboard. A disabled control that cannot receive focus cannot be the only way to reveal its explanation.
+- **Behavior.** Follow the component's native focus convention. When a disabled item remains focusable for discovery, announce its unavailable state and suppress activation.
 
 #### Loading State
 
 The element or its content is being fetched, processed, or updated.
 
-- **Visual change**: the element shows a loading indicator (inline spinner, skeleton, shimmer). The element is non-interactive during loading — disable click/tap handlers to prevent duplicate submissions.
-- **For buttons**: replace the button label with a spinner + "Saving..." or similar. Keep the button the same size to prevent layout shift. Do not allow re-clicking during loading.
-- **For content areas**: skeleton screen matching the expected content layout. Shimmer animation to convey activity.
-- **For the full page**: skeleton for the entire layout, or a centered spinner with descriptive text.
+Use the treatment for the operation in *Loading States*. Block duplicate submissions while a request is pending. Keep independent actions, including a supported cancel action, operable.
 
 #### Error State
 
@@ -873,40 +857,21 @@ From: Tapworthy (Clark) — touch target design and gesture patterns. Designing 
 
 ## Responsive Interaction Patterns
 
-Interactions change across screen sizes. A pattern that works on desktop may be unusable on mobile, and vice versa. Responsive interaction design ensures that the core experience adapts without losing functionality.
+Use the available space to select a layout and the actual input methods to select interactions. A tablet can have a keyboard and a mouse. A desktop window can be narrower than a phone in landscape. Keep essential actions discoverable in each supported combination.
 
-### How Interactions Transform
+### Hover, touch and keyboard
 
-| Desktop Pattern | Mobile Equivalent | Reason |
-|---|---|---|
-| Hover to preview | Tap to preview / long press | No hover on touch |
-| Right-click context menu | Long press context menu | No right-click on touch |
-| Drag-and-drop reorder | Drag-and-drop (long press to initiate) + move buttons | Touch drag needs initiation gesture |
-| Multi-column layout | Single column with tabs or progressive disclosure | Limited screen width |
-| Side-by-side comparison | Stacked or swipeable comparison | Limited screen width |
-| Inline editing (click field to edit) | Navigate to edit screen | Small targets, keyboard overlap |
-| Keyboard shortcuts | Gesture shortcuts | No physical keyboard |
-| Hover tooltips | Tap to show info / info icon | No hover on touch |
-| Dropdown on hover | Dropdown on tap | No hover on touch |
-| Scroll-linked animations | Reduced or removed | Performance, battery |
-
-### Hover-Dependent Patterns Need Touch Alternatives
-
-**Tooltips**: on desktop, hover to show. On mobile, provide a persistent info icon (ⓘ) that can be tapped to show the same information in a popover or bottom sheet.
-
-**Dropdown menus**: on desktop, hover to reveal submenu. On mobile, tap to reveal. Nested submenus are extremely difficult on mobile — flatten the navigation structure or use full-screen drill-down instead.
-
-**Preview on hover**: on desktop, hover over a link to see a content preview. On mobile, consider long-press to preview (Peek in iOS), or simply navigate to the content.
-
-**Hover states as affordance signals**: on desktop, hover states communicate "this is interactive." On mobile, rely on visual affordance (button shapes, underlined text, card shadows) since hover is unavailable.
+| Interaction | What to try |
+| --- | --- |
+| A row reveals actions on hover | Reach the actions from the keyboard. With touch, use a visible action or an explicit overflow trigger. After tapping, verify that a lingering hover fill does not obscure selection. |
+| A collapsed toolbar uses icons | Try the first tap on the actual command. A shortcut hint may appear on hover or focus. If the glyph alone would be ambiguous, keep the visible label or put the labeled action in a menu. |
+| A help bubble explains a decision | Open and read it by keyboard and touch. When the content includes a link, move focus to it and return to the form without losing the draft. |
+| A list offers drag to reorder or a context menu on right-click | Provide a visible way to open the same commands and a way to move an item using touch or keyboard. Try completing the reorder without dragging. |
+| A device accepts more than one input | Alternate tapping, pointing and tabbing in the same session. Show feedback for the input in use and keep focus visible when the keyboard takes over. |
 
 ### Responsive Form Adaptation
 
-- **Label placement**: top-aligned on mobile (always). Left-aligned acceptable on desktop with sufficient width.
-- **Input sizing**: full-width inputs on mobile. Constrained-width on desktop (max-width prevents uncomfortably wide fields).
-- **Keyboard management**: on mobile, the virtual keyboard covers ~40% of the screen. Ensure the active input scrolls above the keyboard. Dismiss the keyboard when tapping outside fields.
-- **Multi-column forms**: two-column forms on desktop can work for related fields (first name / last name). On mobile, always single-column.
-- **Action buttons**: on mobile, primary action buttons should be full-width and positioned at the bottom of the viewport (thumb-friendly). On desktop, buttons can be inline with form fields.
+Give a long label, its field and its hint enough room to stay together. Move related controls onto another line when the container needs it. Bring up the on-screen keyboard when text entry is intended. Opening a filter list or changing the width alone need not focus a text field. With the keyboard open, check that the field, its validation and the way to continue can be reached. See `theory/interface-relationships` for reflow with a draft in progress.
 
 ### Responsive Navigation Adaptation
 

@@ -455,7 +455,7 @@ Why 4pt and not 8pt: A 4pt grid provides finer control for small components (ico
 |---------|:---:|-------|
 | Readable text (articles, docs) | 680pt | 65-75 characters per line at 17pt body |
 | Form content | 540pt | Optimal for label + input scanning |
-| Wide content (tables, dashboards) | 1200pt | Maximum before peripheral vision strain |
+| Wide content (tables, dashboards) | 1200pt example | Extend where seeing more columns helps comparison |
 | Full-bleed content (hero, media) | 100% | Edge-to-edge, no max width |
 
 #### Safe Area Insets
@@ -478,17 +478,17 @@ Why 4pt and not 8pt: A 4pt grid provides finer control for small components (ico
 
 ### Responsive Breakpoints
 
+These sizes illustrate one page shell. Use the width available to the component and its real contents to choose the transition.
+
 | Breakpoint | Width | Columns | Behavior |
 |-----------|:---:|:---:|-------|
 | Compact | < 600pt | 4 | Single column, stacked layouts, full-width components |
 | Regular | 600–1024pt | 8 | Two-column where beneficial, sidebar optional |
 | Expanded | > 1024pt | 12 | Multi-column, sidebar + content, dashboard layouts |
 
-#### Breakpoint Behavior Rules
+#### Choosing a breakpoint
 
-- **Compact → Regular**: Transition stacked layouts to side-by-side. Navigation moves from bottom tab bar to sidebar. Modals go from full-screen to centered overlays.
-- **Regular → Expanded**: Add tertiary columns (e.g., detail pane). Increase content width maximums. Sidebar becomes persistent (always visible).
-- **Never hide content at smaller breakpoints** — reorganize, reflow, or provide progressive disclosure, but never remove information entirely.
+A sidebar can remain open while the work beside it stays legible. Move secondary navigation into a drawer when it takes space needed by that task. Use the same reasoning for a detail pane or dialog. Preserve primary actions and critical state in each layout. Reintroduce space-consuming controls when there is room to use them.
 
 ### Grid System
 
@@ -499,7 +499,7 @@ Why 4pt and not 8pt: A 4pt grid provides finer control for small components (ico
 | Outside margin | 16pt | 24pt | 32pt–64pt |
 | Column minimum | 64pt | 64pt | 64pt |
 
-**Rule**: Content blocks snap to column boundaries. A card spanning 3 of 12 columns is valid. A card spanning 3.5 columns is not. Fractional column spans indicate a grid violation.
+Use shared column edges where readers compare peers. A reading column, resizable inspector or split view may need an independent width. Check whether the relationships survive a long label and a change in pane size.
 
 ---
 
@@ -537,16 +537,11 @@ Border radius controls perceived softness and approachability. Apple's design la
 | Table | `radius-none` | 0pt | Sharp edges for data density |
 | Code block | `radius-md` | 8pt | Softened container for code content |
 
-### Continuous Corners (Squircle)
+### Nested and adjoining corners
 
-Apple uses superellipse-based corner rounding (CSS: `border-radius` with a smooth interpolation) rather than simple circular arcs. The visual difference:
+Choose the role and size variant first. Follow the enclosure for a flush row highlight. For tightly inset circular arcs, the inner radius is the outer radius less the inset, down to zero. This gives the two arcs a common center while both are rounded. A smoothed corner can leave a different diagonal gap at the same nominal radii. Inspect the visible band through the turn. A free-standing child control uses its own size variant. Expanding its contents alone does not give it a different role.
 
-- **Circular radius**: Abrupt transition from straight edge to curve
-- **Continuous radius (squircle)**: Gradual, organic transition — the curve begins before the mathematical radius point
-
-**Implementation note**: Standard CSS `border-radius` produces circular corners. For a closer Apple-native feel, use `border-radius` with `mask-image` or `-webkit-mask-composite` techniques, or accept the circular approximation which is visually acceptable for most web contexts.
-
-**Rule**: Consistent radius is more important than squircle accuracy. Never mix radius values arbitrarily — every radius on a screen must come from the scale above.
+Compare the resting edge, hover fill and focus outline together. Two halves of a split button can have separate actions while sharing one outer silhouette. Round their exposed ends and inspect the internal seam for a notch. Open the menu and tab between halves to check that any clipping used for the fill leaves the menu and focus visible.
 
 ---
 
@@ -724,12 +719,7 @@ Aligned with SF Symbols sizing for Apple-native consistency.
 
 ### Optical Alignment
 
-Icons must be visually centered, not mathematically centered. Common adjustments:
-
-- **Play/arrow icons**: Shift 1-2pt toward the point direction to compensate for visual weight imbalance
-- **Circular icons** (e.g., radio button): No adjustment needed
-- **Asymmetric icons** (e.g., flag, chat bubble): Shift toward the heavier visual side by 1pt
-- **Text-adjacent icons**: Align to the text baseline, not the text midline, for icons that have a flat bottom edge
+Use the icon slot and alignment table above as a starting point. Compare the drawn mark with its label and peers at the sizes where it appears. A play triangle and a square can share a centered box and still look uneven. Use the comparisons in `theory/interface-relationships` to locate the cause before offsetting the drawing.
 
 ### Icon Style Rules
 
@@ -1061,7 +1051,7 @@ Before finalizing any design that uses this system, verify:
 
 - [ ] Every color reference uses a semantic token, not a raw hex value
 - [ ] Every spacing value exists in the spacing scale (no arbitrary values)
-- [ ] Every border radius uses a radius token from the scale
+- [ ] Independent controls use their role and size tier. Related fills and inset corners follow their enclosure in the affected states
 - [ ] Every shadow uses an elevation level, not a custom shadow
 - [ ] Every animation uses a duration + easing token combination
 - [ ] Every icon uses a size from the icon scale
@@ -1076,14 +1066,9 @@ Before finalizing any design that uses this system, verify:
 
 Responsive design is not "make it smaller." It is adaptive information architecture — different screen sizes demand different layouts, interactions, and component choices.
 
-### Mobile-First Approach
+### Choose the starting layout
 
-Design for compact first, then enhance for larger screens. Every design starts at < 600pt width.
-
-**Why mobile-first is non-negotiable**:
-- Forces content prioritization — you cannot fit everything, so you must decide what matters
-- Additive enhancement is simpler than subtractive reduction
-- Mobile traffic exceeds desktop globally
+Start with the supported setting in which the audience does the task. A compact-first design may suit a field checklist. A dispatch board may need several columns to compare crews before assigning work. Use that working arrangement to decide what must survive at the other supported sizes. Inspect a narrow pane inside a wide window as well as the compact page.
 
 ### Touch Targets
 
@@ -1094,15 +1079,17 @@ Design for compact first, then enhance for larger screens. Every design starts a
 | WCAG 2.5.8 (AA) | 24×24px | 44×44px | Target Size (Minimum) |
 | Recommended | 44×44pt | 48×48pt | Combining standards |
 
-**Rule**: Interactive elements smaller than 44×44pt must have padding or margin that extends the touch area to at least 44×44pt. The visual element can be smaller; the hit area cannot.
+Use the target guidance for the intended platform. To enlarge a target while preserving a glyph’s layout, extend the operable region. Margin can separate neighbors but does not make that gap clickable. Try both neighboring targets near the shared edge.
 
 ### Breakpoint Behavior Per Component
+
+These are candidates for this example system. Select the variant that preserves the task in the actual container.
 
 | Component | Compact (< 600pt) | Regular (600–1024pt) | Expanded (> 1024pt) |
 |-----------|-------|--------|---------|
 | Navigation | Bottom tab bar (49pt) | Sidebar (260pt, collapsible) | Persistent sidebar (260pt) |
 | Cards | Full width, stacked | 2-column grid | 3 or 4-column grid |
-| Tables | Horizontal scroll or card view | Full table, optional horizontal scroll | Full table, no scroll |
+| Tables | Wrap prose cells or scroll the table locally when comparable columns need the room | Check the same content in the available pane | Keep comparable columns visible within their usable widths |
 | Modals | Full-screen sheet | Centered overlay, 480pt max | Centered overlay, 540pt max |
 | Forms | Single column, full width | Single column, 540pt max centered | Two-column where logical |
 | Images | Full width, 16:9 | Constrained width, original ratio | Constrained width, original ratio |
@@ -1111,15 +1098,9 @@ Design for compact first, then enhance for larger screens. Every design starts a
 
 ### Content Reflow Rules
 
-| Screen Size | Layout Strategy |
-|------------|----------------|
-| < 600pt | Single column. Stack everything. Full-width components. |
-| 600–768pt | Selective two-column. Sidebar + content OR content + aside. |
-| 768–1024pt | Comfortable two-column. More breathing room. |
-| 1024–1200pt | Multi-column. Sidebar + content + optional detail. |
-| > 1200pt | Multi-column with max-width constraint. Center content, don't stretch. |
+Start from what constrains the content. Reflow a heading and its action group when the label wraps. Let independent records stack when they can be read one at a time. For a comparison, keep the row and column associations intact. Limit prose measure separately from the width needed by the table. The same window can contain both layouts.
 
-**Rule**: Content never stretches beyond 1200pt total width. Beyond that, add margins, not columns.
+Change one condition while holding the others fixed. At the same pane width, a shorter action label or the removal of an optional accessory may make the label fit again. Give it the space back and preserve the target when it collapses. In a narrow pane, try a long sentence in one table cell and then many columns of short values. The first can wrap locally. The second can need an independently scrollable table.
 
 ### Responsive Typography Adjustments
 
@@ -1175,7 +1156,7 @@ The design tokens, component specifications, and rules in this Skill are informe
 | Grid Systems in Graphic Design | Josef Müller-Brockmann | 4-point grid rationale, column-based layout, mathematical spacing harmony. The spacing scale and grid system are rooted here. |
 | Thinking with Type | Ellen Lupton | Type scale relationships, line height ratios, letter spacing principles. The typography section applies Lupton's rules to digital interfaces. |
 | Interaction of Color | Josef Albers | Color relationship theory — how colors influence each other in context. Informed the semantic color pairings and accessibility combinations. |
-| Mobile First | Luke Wroblewski | Progressive enhancement approach, content prioritization at small sizes. The responsive design section is built on this philosophy. |
+| Mobile First | Luke Wroblewski | Progressive enhancement approach, content prioritization at small sizes. One starting strategy when compact use is central to the task. |
 | Responsive Web Design | Ethan Marcotte | Fluid grids, flexible images, media queries. Breakpoint definitions and reflow rules derive from Marcotte's framework. |
 | Refactoring UI | Adam Wathan & Steve Schoger | Practical design token decisions — shadow scales, spacing scales, color palette generation. Many of the specific numeric values in this Skill are informed by their recommendations. |
 | Apple Human Interface Guidelines | Apple | Platform-specific dimensions (44pt touch targets, 49pt tab bar, SF Pro type scale), system colors, motion parameters, continuous corner radius. The primary design reference for this system. |

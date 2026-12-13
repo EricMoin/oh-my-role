@@ -23,6 +23,8 @@ Ground the work in reality before any design direction is finalized. Prefer disc
 - Identify content truth risks: invented metrics, missing testimonials, fake dashboards, placeholder names, unavailable proof.
 - Preserve existing IA, routes, analytics-sensitive labels, legal copy, and accessibility wins unless the brief explicitly asks to change them.
 
+When learning from another interface, identify the decision its treatment supports, a condition in which it works, and a nearby case where copying it would fail. Record the source and which part the target project can reuse. For example, a fixed header can keep column meanings visible in a long comparison. In a short dialog where the header displaces the last reachable action, preserve the column labels another way. A source screenshot establishes what was shown under those conditions. The target project's own content, conventions and supported sizes determine the implementation.
+
 ## Theory Applied
 
 Use these principle cards when relevant:

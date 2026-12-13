@@ -17,7 +17,7 @@ roles:
     tags: [react, nextjs, frontend, typescript, tailwindcss, data-fetching,
         accessibility, testing, debugging, graph-v3]
   ai-designer:
-    version: "3.10.1"
+    version: "3.11.0"
     description: Directs specialist design and independent review of product UI, visual specs and interactive prototypes.
     tags: [design, ux, research, prototyping, subagents]
   oss-finder:

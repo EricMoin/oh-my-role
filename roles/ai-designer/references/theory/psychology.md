@@ -637,14 +637,7 @@ Each law is a specific, evidence-based principle with direct design implications
 
 **Design implication**: Every interaction must produce a visible response within 400ms. For operations that take longer, provide immediate feedback (optimistic UI, loading indicators, progress bars). Never leave the user staring at an unchanged screen wondering if their click registered.
 
-**Response time guidelines**:
-- 0-100ms: perceived as instantaneous. Direct manipulation feedback (button press, toggle, hover)
-- 100-400ms: perceptible delay but feels responsive. Most transitions and simple operations
-- 400ms-1s: noticeable delay. Show a loading indicator or spinner
-- 1-5s: significant delay. Show a progress bar with estimated time
-- 5s+: long operation. Show detailed progress, allow background processing, offer notification on completion
-
-**Anti-pattern**: No loading indicator for multi-second operations. Spinners without progress information for operations longer than 5 seconds. Entire page reloads for small data updates.
+A press cue can acknowledge a tap immediately while the operation is still pending. As the wait grows, users may need to know which work has finished, whether they can leave and where to find the result. Show an estimate when the operation supplies a credible one. Use *Loading States* in `theory/interaction-design` to choose a treatment. A delayed refresh should leave an already usable list available.
 
 ### Zeigarnik Effect
 
